@@ -594,3 +594,12 @@ uart:~$ (XEN) DOM2: [00:00:00.000,000] <inf> xen_events: xen_events_init: events
 (XEN) DOM1: LED state: OFF
 ```
 
+# Dom0 zephyr-dom0-xt domain control
+
+```
+# domain 1 pause
+xu pause -d 1
+
+# domain 1 unpause
+xu unpause -d 1
+```
