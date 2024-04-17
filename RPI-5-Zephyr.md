@@ -279,7 +279,7 @@ and HW UART used as console by native Zephyr shall be disabled:
 
 The command sequence in https://github.com/oleksiimoisieiev/rpi5-knowledge-base/wiki/RPI-5-Zephyr/_edit#zephyr-boot-under-xen-from-u-boot can be placed in **u-boot** script file, compiled and then used to run **Zephyr** under **XEN**.
 
-For example, **u-boot** script file is [boot-xen-zephyr.txt](../files/boot-xen-zephyr.txt), run below command to compile it in **u-boot** `scr` format:
+For example, **u-boot** script file is [boot-xen-zephyr.txt](./files/boot-xen-zephyr.txt), run below command to compile it in **u-boot** `scr` format:
 
 ```
 mkimage -A arm -T script -d boot-xen-zephyr.txt boot-xen-zephyr.scr
