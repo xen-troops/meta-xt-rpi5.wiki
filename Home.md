@@ -14,5 +14,5 @@ TODO
    
 2. UART1
    
-![Board Conn](https://github.com/oleksiimoisieiev/rpi5-knowledge-base/blob/main/images/IMG_7814.jpg)
+[[/images/IMG_7814.jpg|Board Conn]]
    
