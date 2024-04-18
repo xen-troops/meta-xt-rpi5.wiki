@@ -87,7 +87,8 @@ The **zephyr-dom0-xt** will be placed at:
 |- zephyr
    |- zephyr-dom0-xt
 
-Go to the **zephyr-dom0-xt** folder and apply below diff:
+Go to the **zephyr-dom0-xt** folder and apply below diff
+[0001-HACK-zephyr-dom0-xt-enable-2-zephyr-domu-cfg.patch](./files/files/zephyr-dom0-xt/0001-HACK-zephyr-dom0-xt-enable-2-zephyr-domu-cfg.patch):
 
 ```diff
 diff --git a/Kconfig b/Kconfig
