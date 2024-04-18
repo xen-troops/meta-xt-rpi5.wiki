@@ -5,10 +5,6 @@ The thin Zephyr Xen Dom0 allows to start at boot two Xen domains and, if enabled
 > [!NOTE]
 > The work is in active development.
 
-> [!NOTE]
-> Due to HVC console issue the XEN should use vuart as described here [XEN HACK to enable vuart "arm,sbsa-uart" by default](https://github.com/xen-troops/meta-xt-rpi5/wiki/RPI-5-Xen#xen-hack-to-enable-vuart-armsbsa-uart-by-default)
-
-
 ```
               Start                                              
             ┌────────────────────────┬───────────────────┐       
@@ -89,7 +85,10 @@ The **zephyr-dom0-xt** will be placed at:
 ```
 <zephyr_root>
 |- zephyr
-   |- zephyr-dom0-xt
+   |- zephyr-dom0-xt  <-------
+|- modules/
+| ...
+|- zephyr-xenlib/  
 ```
 
 Go to the **zephyr-dom0-xt** folder and apply below diff [0001-HACK-zephyr-dom0-xt-enable-2-zephyr-domu-cfg.patch](./files/zephyr-dom0-xt/0001-HACK-zephyr-dom0-xt-enable-2-zephyr-domu-cfg.patch):
@@ -136,7 +135,7 @@ index 42f9164..c4ab7fc 100644
                                                                                                     \
 ```
 
-Add domains configuration file `boards/rpi_5_xen_dom0.overlay`  [0002-HACK-zephyr-dom0-xt-add-rpi5-domain-cfg.patch](./files/zephyr-dom0-xt/0002-HACK-zephyr-dom0-xt-add-rpi5-domain-cfg.patch):
+In **zephyr-dom0-xt** add domains configuration file `boards/rpi_5_xen_dom0.overlay`  [0002-HACK-zephyr-dom0-xt-add-rpi5-domain-cfg.patch](./files/zephyr-dom0-xt/0002-HACK-zephyr-dom0-xt-add-rpi5-domain-cfg.patch):
 
 ```
 /*
@@ -239,7 +238,72 @@ Once build is finished copy `zephyr.bin` to RPI5 **bootfs** boot partition.
 Follow instructions in [Zephyr boot under XEN from u-boot using boot script](
 https://github.com/xen-troops/meta-xt-rpi5/wiki/RPI-5-Zephyr#zephyr-boot-under-xen-from-u-boot-using-boot-script) to boot the system.
 
-# Dom0 zephyr-dom0-xt log
+# Dom0 zephyr-dom0-xt attach Dom1/2 console
+
+To see **Dom1** console run command (to exit console press `Ctrl-]`):
+
+```
+xu console_attach -d 1
+```
+
+The console output should be:
+```
+Attached to a domain console
+*** Booting Zephyr OS build v3.6.0-65-gf93361527725 ***
+LED state: OFF
+LED state: ON
+LED state: OFF
+LED state: ON
+LED state: OFF
+LED state: ON
+LED state: OFF
+LED state: ON
+LED state: OFF
+LED state: ON
+LED state: OFF
+LED state: ON
+LED state: OFF
+Detached from console
+```
+
+To see **Dom2** console run command (to exit console press `Ctrl-]`):
+
+```
+xu console_attach -d 2
+```
+
+The console output should be:
+
+```
+Attached to a domain console
+[00:00:00.000,000] <inf> xen_events: xen_events_init: events inited
+
+[00:00:00.000,000] <inf> uart_hvc_xen: Xen HVC inited successfully
+
+*** Booting Zephyr OS build v3.6.0-65-gf93361527725 ***
+thread_a: Hello World from cpu 0 on xenvm!
+thread_b: Hello World from cpu 0 on xenvm!
+thread_a: Hello World from cpu 0 on xenvm!
+thread_b: Hello World from cpu 0 on xenvm!
+thread_a: Hello World from cpu 0 on xenvm!
+thread_b: Hello World from cpu 0 on xenvm!
+thread_a: Hello World from cpu 0 on xenvm!
+thread_b: Hello World from cpu 0 on xenvm!
+Detached from console
+```
+
+# Dom0 zephyr-dom0-xt domain control
+
+```
+# domain 1 pause
+xu pause -d 1
+
+# domain 1 unpause
+xu unpause -d 1
+```
+
+# Dom0 zephyr-dom0-xt log with default vuart "arm,sbsa-uart"
+
 ```
 NOTICE:  BL31: v2.6(release):v2.6-239-g2a9ede0bd
 NOTICE:  BL31: Built : 14:26:57, Jun 22 2023
@@ -600,12 +664,4 @@ uart:~$ (XEN) DOM2: [00:00:00.000,000] <inf> xen_events: xen_events_init: events
 (XEN) DOM1: LED state: OFF
 ```
 
-# Dom0 zephyr-dom0-xt domain control
 
-```
-# domain 1 pause
-xu pause -d 1
-
-# domain 1 unpause
-xu unpause -d 1
-```
