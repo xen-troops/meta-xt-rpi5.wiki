@@ -132,7 +132,7 @@ index 42f9164..c4ab7fc 100644
                                                                                                     \
 ```
 
-Add domains configuration file `boards/rpi_5_xen_dom0.overlay`:
+Add domains configuration file `boards/rpi_5_xen_dom0.overlay`  [0002-HACK-zephyr-dom0-xt-add-rpi5-domain-cfg.patch](./files/zephyr-dom0-xt/0002-HACK-zephyr-dom0-xt-add-rpi5-domain-cfg.patch):
 
 ```
 /*
