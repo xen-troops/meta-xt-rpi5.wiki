@@ -122,7 +122,7 @@ NOTICE:  BL31: Built : 14:26:57, Jun 22 2023
 
 # XEN HACK to enable vuart "arm,sbsa-uart" by default
 
-XEN provides support for emulated **vuart** console which can be used for debug purposes in some cases when HVC console not working, for example. In case of Zephyr Dom0/U the XEN **"vuart"** is not implemented yet, so below HACK need to be applied to enable **vuart** "arm,sbsa-uart" by default:
+XEN provides support for emulated **vuart** console which can be used for debug purposes in some cases when HVC console not working, for example. In case of Zephyr Dom0/U the XEN **"vuart"** is not implemented yet, so below HACK need to be applied to enable **vuart** "arm,sbsa-uart" by default [0001-HACK-force-enable-arm-sbsa-uart-vuart-for-domus.patch](./files/xen/0001-HACK-force-enable-arm-sbsa-uart-vuart-for-domus.patch):
 
 ```diff
 diff --git a/xen/arch/arm/domain.c b/xen/arch/arm/domain.c
