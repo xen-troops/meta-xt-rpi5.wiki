@@ -5,6 +5,10 @@ The thin Zephyr Xen Dom0 allows to start at boot two Xen domains and, if enabled
 > [!NOTE]
 > The work is in active development.
 
+> [!NOTE]
+> Due to HVC console issue the XEN should use vuart as described here [XEN HACK to enable vuart "arm,sbsa-uart" by default](https://github.com/xen-troops/meta-xt-rpi5/wiki/RPI-5-Xen#xen-hack-to-enable-vuart-armsbsa-uart-by-default)
+
+
 ```
               Start                                              
             ┌────────────────────────┬───────────────────┐       
