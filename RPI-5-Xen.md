@@ -24,6 +24,10 @@ enable_uart=1
 kernel=xen
 uart_2ndstage=1
 ```
+
+> [!NOTE]
+> Note that boot uses FDT prepared by RPI5 firmware and placed at ${fdt_addr}.
+
 # XEN boot log
 
 ```
