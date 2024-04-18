@@ -1,0 +1,52 @@
+From d0ff8f673fc709c7435c6620e8db141c40542f5e Mon Sep 17 00:00:00 2001
+From: Grygorii Strashko <grygorii_strashko@epam.com>
+Date: Tue, 16 Apr 2024 18:26:10 +0300
+Subject: [PATCH] HACK: force enable "arm,sbsa-uart" vuart for domus
+
+Force enable "arm,sbsa-uart" vuart for domus.
+
+DT example:
+
+	uart0: serial@22000000 {
+		compatible = "arm,sbsa-uart";
+		reg = <0x0 0x22000000 0x0 0x1000>;
+		interrupts = <GIC_SPI 32 IRQ_TYPE_LEVEL IRQ_DEFAULT_PRIORITY>;
+		interrupt-names = "irq1";
+		current-speed = <115200>;
+	};
+
+Signed-off-by: Grygorii Strashko <grygorii_strashko@epam.com>
+---
+ xen/arch/arm/domain.c | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/xen/arch/arm/domain.c b/xen/arch/arm/domain.c
+index 26dfabeecb..01590b3a86 100644
+--- a/xen/arch/arm/domain.c
++++ b/xen/arch/arm/domain.c
+@@ -745,6 +745,9 @@ int arch_domain_create(struct domain *d,
+     if ( (rc = domain_io_init(d, count + MAX_IO_HANDLER)) != 0 )
+         goto fail;
+ 
++    if ( !is_hardware_domain(d) ) {
++    	config->arch.nr_spis = MAX(config->arch.nr_spis, GUEST_VPL011_SPI - 32 + 1);
++    }
+     if ( (rc = domain_vgic_init(d, config->arch.nr_spis)) != 0 )
+         goto fail;
+ 
+@@ -787,6 +790,12 @@ int arch_domain_create(struct domain *d,
+ 
+     d->arch.vgsx_osid = config->arch.vgsx_osid;
+ 
++    if ( !is_hardware_domain(d) ) {
++		rc = domain_vpl011_init(d, NULL);
++			  if ( rc < 0 )
++				  return rc;
++    }
++
+     return 0;
+ 
+ fail:
+-- 
+2.34.1
+
