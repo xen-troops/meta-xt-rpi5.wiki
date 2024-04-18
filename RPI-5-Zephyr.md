@@ -34,10 +34,6 @@ west build -b rpi_5 -p always -S xen_dom0 samples/hello_world/
 west build -b rpi_5_xen_dom0 -p always samples/hello_world
 ```
 
-## Zephyr `samples/basic/blinky` build
-
-To build Zephyr blinky example replace **samples/hello_world** vs **samples/basic/blinky** in the above commands.
-
 # Native Zephyr boot on RPI5
 
 Copy **zephyr.bin** binary to RPI5 **bootfs** boot partition.
