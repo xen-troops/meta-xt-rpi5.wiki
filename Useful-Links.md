@@ -33,3 +33,4 @@ https://forums.raspberrypi.com/viewtopic.php?t=330177
 # Other
 
 [Include binary file with GNU ld linker script](https://stackoverflow.com/questions/327609/include-binary-file-with-gnu-ld-linker-script)
+[RP1 Peripheral manual](https://datasheets.raspberrypi.com/rp1/rp1-peripherals.pdf)
