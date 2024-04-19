@@ -64,7 +64,7 @@ Update Zephyr sources from:
 
 **repo:** https://github.com/GrygiriiS/zephyr.git
 
-**branch:** zephyr-v3.6.0-xt-rpi5-dom0-wip-dom0
+**branch:** zephyr-v3.6.0-xt-rpi5-dom0-wip
 
 # Zephyr zephyr-dom0-xt Dom0 application
 
