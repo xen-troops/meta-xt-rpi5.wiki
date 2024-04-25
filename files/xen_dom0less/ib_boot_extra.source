@@ -1,0 +1,30 @@
+
+#HACK there is number of uarts use same IRQ, so XEN fails when uses
+# /soc/serial@7d001000 as console uart.
+# Remove unused uarts to avoid failure
+fdt rm /soc/serial@7d001400 
+fdt rm /soc/serial@7d001a00
+
+#fdt set /axi/pcie@120000 xen,passthrough
+#fdt set /axi/pcie@120000/rp1/ethernet@100000 xen,passthrough
+#fdt set /axi/pcie@120000/rp1/gpio@d0000 xen,passthrough
+#fdt set /axi/pcie@120000/rp1/clocks@18000 xen,passthrough
+#fdt set /axi/reset-controller@1504318 xen,passthrough
+#fdt set /axi/reset-controller@119500 xen,passthrough
+#fdt set /axi/msi-controller@130000 xen,passthrough
+
+#HACK RPI Linux commit ec2216edd465 added nodes to soc which use wrong regs format
+#so XEN fails with "Unable to retrieve address 0 for /soc/nvmem_otp"
+#remove them
+fdt rm /soc/nvmem_otp
+fdt rm /soc/nvmem_cust
+fdt rm /soc/nvmem_priv
+fdt rm /soc/nvmem_mac
+
+#HACK uart regs to be xen page aligned to avoid XEN fail in dom0less mode
+#when vuart "vpl011" is used for DomU
+fdt set /soc/serial@7d001000 reg <0x7d001000 0x1000 >
+
+fdt print /chosen
+printenv
+
