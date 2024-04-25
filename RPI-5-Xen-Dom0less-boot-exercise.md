@@ -225,6 +225,10 @@ Use `DTC` compiler to build 'Xen Passthrough device tree'
 dtc linux_mmc_eth_passthrough.dts -o linux_mmc_eth_passthrough.dtb
 ```
 
+# ramdisk
+
+TODO
+
 # Prepare Xen dom0less u-boot script
 
 Once you are here there `ImageBuilder` folder should contain following files:
@@ -270,4 +274,297 @@ zephyr.bin
 
 Boot RPI 5 - it may pick up and start boot script automatically or above command `fatload mmc 0 0xC00000 boot.scr; source 0xC00000` can be used from **u-boot** command line.
 
+## boot log
+
+```
+** Booting bootflow 'mmc@fff000.bootdev.part_1' with script
+3698692 bytes read in 156 ms (22.6 MiB/s)
+9393545 bytes read in 393 ms (22.8 MiB/s)
+7193 bytes read in 3 ms (2.3 MiB/s)
+9393545 bytes read in 393 ms (22.8 MiB/s)
+3214800 bytes read in 136 ms (22.5 MiB/s)
+1114120 bytes read in 48 ms (22.1 MiB/s)
+80198 bytes read in 5 ms (15.3 MiB/s)
+Working FDT set to 2e00000
+chosen {
+        xen,dom0-bootargs = "console=hvc0 earlycon=xen earlyprintk=xen clk_ignore_unused root=/dev/ram0";
+        xen,xen-bootargs = "console=dtuart dtuart=/soc/serial@7d001000 dom0_mem=128M dom0_max_vcpus=1";
+        #size-cells = <0x00000002>;
+        #address-cells = <0x00000002>;
+        bootargs = "reboot=w coherent_pool=1M 8250.nr_uarts=1 pci=pcie_bus_safe snd_bcm2835.enable_compat_alsa=0 snd_bcm2835.enable_hdmi=1";
+        stdout-path = "serial10:115200n8";
+        phandle = <0x00000118>;
+        domU1 {
+                xen,enhanced = "enabled";
+                vpl011 = <0x00000001>;
+                cpus = <0x00000001>;
+                memory = <0x00000000 0x00080000>;
+                #size-cells = <0x00000002>;
+                #address-cells = <0x00000002>;
+                compatible = "xen,domain";
+                module0x2800000 {
+                        reg = <0x00000000 0x02800000 0x00000000 0x00310dd0>;
+                        compatible = "multiboot,ramdisk", "multiboot,module";
+                };
+                module0x1E00000 {
+                        bootargs = "console=ttyAMA0";
+                        reg = <0x00000000 0x01e00000 0x00000000 0x008f5589>;
+                        compatible = "multiboot,kernel", "multiboot,module";
+                };
+        };
+        domU0 {
+                xen,enhanced = "enabled";
+                vpl011 = <0x00000001>;
+                direct-map;
+                xen,static-mem = <0x00000000 0x40000000 0x00000000 0x20000000>;
+                cpus = <0x00000001>;
+                memory = <0x00000000 0x00080000>;
+                #size-cells = <0x00000002>;
+                #address-cells = <0x00000002>;
+                compatible = "xen,domain";
+                module0x1C00000 {
+                        reg = <0x00000000 0x01c00000 0x00000000 0x00001c19>;
+                        compatible = "multiboot,device-tree", "multiboot,module";
+                };
+                module0x1200000 {
+                        bootargs = "console=ttyAMA0 earlycon=xen earlyprintk=xen clk_ignore_unused root=PARTUUID=1c507a66-02 rootfstype=ext4 rootwait";
+                        reg = <0x00000000 0x01200000 0x00000000 0x008f5589>;
+                        compatible = "multiboot,kernel", "multiboot,module";
+                };
+        };
+        dom0 {
+                reg = <0x00000000 0x00e00000 0x00000000 0x00387004>;
+                compatible = "xen,linux-zimage", "xen,multiboot-module", "multiboot,module";
+        };
+};
+arch=arm
+baudrate=115200
+board=rpi
+board_name=5 Model B
+board_rev=0x17
+board_rev_scheme=1
+board_revision=0xD04170
+boot_targets=mmc usb pxe dhcp
+bootcmd=bootflow scan
+bootdelay=2
+cpu=armv8
+devnum=0
+devtype=mmc
+dhcpuboot=usb start; dhcp u-boot.uimg; bootm
+distro_bootpart=1
+fdt_addr=2df96100
+fdt_addr_r=0x02600000
+fdt_high=0xffffffffffffffff
+fdtaddr=2e00000
+fdtcontroladdr=3f732ec0
+fdtfile=broadcom/bcm2712-rpi-5-b.dtb
+fileaddr=2e00000
+filesize=13946
+initrd_high=ffffffffffffffff
+kernel_addr_r=0x00080000
+loadaddr=0x1000000
+preboot=pci enum; usb start;
+prefix=/
+pxefile_addr_r=0x02500000
+ramdisk_addr_r=0x02700000
+scriptaddr=0x02400000
+serial#=41c149f4c727eccd
+soc=bcm283x
+stderr=serial,vidconsole
+stdin=serial,usbkbd
+stdout=serial,vidconsole
+vendor=raspberrypi
+
+Environment size: 761/16380 bytes
+## Flattened Device Tree blob at 02e00000
+   Booting using the fdt blob at 0x2e00000
+Working FDT set to 2e00000
+   Using Device Tree in place at 0000000002e00000, end 0000000002e17fff
+Working FDT set to 2e00000
+
+Starting kernel ...
+
+ Xen 4.19-unstable
+(XEN) Xen version 4.19-unstable (grygorii@) (aarch64-zephyr-elf-gcc (Zephyr SDK 0.16.3) 12.2.0) debug=y Thu Apr 25 18:58:17 EEST 2024
+(XEN) Latest ChangeSet: Wed Apr 24 15:01:56 2024 +0300 git:293cd92b4b
+(XEN) build-id: 0c7feb37415251051c82a473f0eb25d7af66df5a
+(XEN) Processor: 00000000414fd0b1: "ARM Limited", variant: 0x4, part 0xd0b,rev 0x1
+(XEN) 64-bit Execution:
+(XEN)   Processor Features: 1100000010111112 0000000000000010
+(XEN)     Exception Levels: EL3:64 EL2:64 EL1:64 EL0:64+32
+(XEN)     Extensions: FloatingPoint AdvancedSIMD
+(XEN)   Debug Features: 0000000010305408 0000000000000000
+(XEN)   Auxiliary Features: 0000000000000000 0000000000000000
+(XEN)   Memory Model Features: 0000000000101122 0000000010212122
+(XEN)   ISA Features:  0000100010211120 0000000000100001
+(XEN) 32-bit Execution:
+(XEN)   Processor Features: 0000000010010131:0000000000010000
+(XEN)     Instruction Sets: AArch32 A32 Thumb Thumb-2 Jazelle
+(XEN)     Extensions: GenericTimer
+(XEN)   Debug Features: 0000000004010088
+(XEN)   Auxiliary Features: 0000000000000000
+(XEN)   Memory Model Features: 0000000010201105 0000000040000000
+(XEN)                          0000000001260000 0000000002122211
+(XEN)   ISA Features: 0000000002101110 0000000013112111 0000000021232042
+(XEN)                 0000000001112131 0000000000010142 0000000001011121
+(XEN) Using SMC Calling Convention v1.2
+(XEN) Using PSCI v1.1
+(XEN) SMP: Allowing 4 CPUs
+(XEN) Generic Timer IRQ: phys=30 hyp=26 virt=27 Freq: 54000 KHz
+(XEN) GICv2 initialization:
+(XEN)         gic_dist_addr=000000107fff9000
+(XEN)         gic_cpu_addr=000000107fffa000
+(XEN)         gic_hyp_addr=000000107fffc000
+(XEN)         gic_vcpu_addr=000000107fffe000
+(XEN)         gic_maintenance_irq=25
+(XEN) GICv2: 320 lines, 4 cpus, secure (IID 0200143b).
+(XEN) XSM Framework v1.0.1 initialized
+(XEN) Initialising XSM SILO mode
+(XEN) Initialized GSX IRQ
+(XEN) Using scheduler: SMP Credit Scheduler rev2 (credit2)
+(XEN) Initializing Credit2 scheduler
+(XEN)  load_precision_shift: 18
+(XEN)  load_window_shift: 30
+(XEN)  underload_balance_tolerance: 0
+(XEN)  overload_balance_tolerance: -3
+(XEN)  runqueues arrangement: socket
+(XEN)  cap enforcement granularity: 10ms
+(XEN) load tracking window length 1073741824 ns
+(XEN) Allocated console ring of 32 KiB.
+(XEN) CPU0: Guest atomics will try 16 times before pausing the domain
+(XEN) Bringing up CPU1
+(XEN) CPU1: Guest atomics will try 15 times before pausing the domain
+(XEN) CPU 1 booted.
+(XEN) Bringing up CPU2
+(XEN) CPU2: Guest atomics will try 12 times before pausing the domain
+(XEN) CPU 2 booted.
+(XEN) Bringing up CPU3
+(XEN) CPU3: Guest atomics will try 1 times before pausing the domain
+(XEN) Brought up 4 CPUs
+(XEN) CPU 3 booted.
+(XEN) I/O virtualisation disabled
+(XEN) P2M: 40-bit IPA with 40-bit PA and 16-bit VMID
+(XEN) P2M: 3 levels with order-1 root, VTCR 0x00000000800a3558
+(XEN) Scheduling granularity: cpu, 1 CPU per sched-resource
+(XEN) Initializing Credit2 scheduler
+(XEN)  load_precision_shift: 18
+(XEN)  load_window_shift: 30
+(XEN)  underload_balance_tolerance: 0
+(XEN)  overload_balance_tolerance: -3
+(XEN)  runqueues arrangement: socket
+(XEN)  cap enforcement granularity: 10ms
+(XEN) load tracking window length 1073741824 ns
+(XEN) Adding cpu 0 to runqueue 0
+(XEN)  First cpu on runqueue, activating
+(XEN) Adding cpu 1 to runqueue 0
+(XEN) Adding cpu 2 to runqueue 0
+(XEN) Adding cpu 3 to runqueue 0
+(XEN) alternatives: Patching with alt table 00000a00002e5e28 -> 00000a00002e6f98
+(XEN) CPU0 will use 24 loops workaround on exception entry
+(XEN) CPU3 will use 24 loops workaround on exception entry
+(XEN) CPU1 will use 24 loops workaround on exception entry
+(XEN) CPU2 will use 24 loops workaround on exception entry
+(XEN) *** LOADING DOMAIN 0 ***
+(XEN) Loading d0 kernel from boot module @ 0000000000e00000
+(XEN) Allocating 1:1 mappings totalling 128MB for dom0:
+(XEN) BANK[0] 0x00000008000000-0x00000010000000 (128MB)
+(XEN) Grant table range: 0x00000002c00000-0x00000002c40000
+(XEN) Allocating PPI 16 for event channel interrupt
+(XEN) d0: extended region 0: 0x2e00000->0x7e00000
+(XEN) d0: extended region 1: 0x10000000->0x3fa00000
+(XEN) d0: extended region 2: 0x60000000->0x1ffe00000
+(XEN) Loading zImage from 0000000000e00000 to 0000000008000000-0000000008387004
+(XEN) Loading d0 DTB to 0x000000000fe00000-0x000000000fe1300f
+(XEN) *** LOADING DOMU cpus=1 memory=0x80000KB ***
+(XEN) Loading d1 kernel from boot module @ 0000000001e00000
+(XEN) Loading ramdisk from boot module @ 0000000002800000
+(XEN) Allocating mappings totalling 512MB for d1:
+(XEN) d1 BANK[0] 0x00000040000000-0x00000060000000 (512MB)
+(XEN) d1: extended region 0: 0x60000000->0xc0000000
+(XEN) d1: extended region 1: 0x200000000->0x10000000000
+(XEN) Loading zImage from 000000001c000000 to 0000000040000000-00000000418dea00
+(XEN) Loading d1 initrd from 0000000002800000 to 0x0000000048200000-0x0000000048510dd0
+(XEN) Loading d1 DTB to 0x0000000048000000-0x000000004800053d
+(XEN) *** LOADING DOMU cpus=1 memory=0x80000KB ***
+(XEN) Loading d2 kernel from boot module @ 0000000001200000
+(XEN) d2: STATIC BANK[0] 0x00000040000000-0x00000060000000
+(XEN) d2: extended region 0: 0x200000->0x37e00000
+(XEN) d2: extended region 1: 0x39000000->0x3fa00000
+(XEN) d2: extended region 2: 0x60000000->0x1ffe00000
+(XEN) Loading zImage from 000000007c000000 to 0000000040000000-00000000418dea00
+(XEN) Loading d2 DTB to 0x0000000048000000-0x0000000048001c82
+(XEN) Initial low memory virq threshold set at 0x4000 pages.
+(XEN) Scrubbing Free RAM in background
+(XEN) Std. Loglevel: All
+(XEN) Guest Loglevel: All
+(XEN) *** Serial input to DOM0 (type 'CTRL-a' three times to switch input)
+(XEN) Freed 348kB init memory.
+(XEN) d1v0 Unhandled SMC/HVC: 0x84000050
+(XEN) d2v0 Unhandled SMC/HVC: 0x84000050
+(XEN) d1v0 Unhandled SMC/HVC: 0x8600ff01
+(XEN) d2v0 Unhandled SMC/HVC: 0x8600ff01
+(XEN) d1v0: vGICD: unhandled word write 0x000000ffffffff to ICACTIVER4
+(XEN) d2v0: vGICD: unhandled word write 0x000000ffffffff to ICACTIVER4
+(XEN) d1v0: vGICD: unhandled word write 0x000000ffffffff to ICACTIVER8
+(XEN) d2v0: vGICD: unhandled word write 0x000000ffffffff to ICACTIVER8
+(XEN) d1v0: vGICD: unhandled word write 0x000000ffffffff to ICACTIVER12
+(XEN) d2v0: vGICD: unhandled word write 0x000000ffffffff to ICACTIVER12
+(XEN) d1v0: vGICD: unhandled word write 0x000000ffffffff to ICACTIVER16
+(XEN) d2v0: vGICD: unhandled word write 0x000000ffffffff to ICACTIVER16
+(XEN) d1v0: vGICD: unhandled word write 0x000000ffffffff to ICACTIVER20
+(XEN) d2v0: vGICD: unhandled word write 0x000000ffffffff to ICACTIVER20
+(XEN) d1v0: vGICD: unhandled word write 0x000000ffffffff to ICACTIVER24
+(XEN) d2v0: vGICD: unhandled word write 0x000000ffffffff to ICACTIVER24
+(XEN) d1v0: vGICD: unhandled word write 0x000000ffffffff to ICACTIVER28
+(XEN) d2v0: vGICD: unhandled word write 0x000000ffffffff to ICACTIVER28
+(XEN) d1v0: vGICD: unhandled word write 0x000000ffffffff to ICACTIVER32
+(XEN) d2v0: vGICD: unhandled word write 0x000000ffffffff to ICACTIVER32
+(XEN) d1v0: vGICD: unhandled word write 0x000000ffffffff to ICACTIVER36
+(XEN) d2v0: vGICD: unhandled word write 0x000000ffffffff to ICACTIVER36
+(XEN) d1v0: vGICD: unhandled word write 0x000000ffffffff to ICACTIVER0
+(XEN) d2v0: vGICD: unhandled word write 0x000000ffffffff to ICACTIVER0
+(XEN) DOM1: [    0.000000] Booting Linux on physical CPU 0x0000000000 [0x414fd0b1]
+(XEN) DOM1: [    0.000000] Linux version 6.6.25-v8-16k+ (grygorii@epuakyiw0a98) (aarch64-zephyr-elf-gcc (Zephyr SDK 0.16.3) 12.2.0, GNU ld
+(XEN) DOM1:  (Zephyr SDK 0.16.3) 2.38) #14 SMP PREEMPT Thu Apr 25 18:55:16 EEST 2024
+(XEN) DOM2: [    0.000000] Booting Linux on physical CPU 0x0000000000 [0x414fd0b1]
+(XEN) DOM1: [    0.000000] KASLR disabled due to lack of seed
+(XEN) DOM2: [    0.000000] Linux version 6.6.25-v8-16k+ (grygorii@epuakyiw0a98) (aarch64-zephyr-elf-gcc (Zephyr SDK 0.16.3) 12.2.0, GNU ld
+(XEN) DOM1: [    0.000000] Xen 4.19 support found
+
+...
+
+uart:~$ (XEN) *** Serial input to DOM1 (type 'CTRL-a' three times to switch input)
+(XEN) ~ # ls
+(XEN) bin    etc    init   media  opt    root   sbin   sys    usr
+(XEN) dev    home   lib    mnt    proc   run    srv    tmp    var
+(XEN) ~ # (XEN) DOM2: [FAILED] Failed to start NetworkMan…[0m - Network Manager Wait Online.
+(XEN) DOM2: 
+(XEN) DOM2: Debian GNU/Linux 12 raspberrypi ttyAMA0
+(XEN) DOM2: 
+(XEN) ~ # (XEN) *** Serial input to DOM2 (type 'CTRL-a' three times to switch input)
+(XEN) raspberrypi login: pi
+(XEN) Password: 
+(XEN) Linux raspberrypi 6.6.25-v8-16k+ #14 SMP PREEMPT Thu Apr 25 18:55:16 EEST 2024 aarch64
+(XEN) 
+(XEN) The programs included with the Debian GNU/Linux system are free software;
+(XEN) the exact distribution terms for each program are described in the
+(XEN) individual files in /usr/share/doc/*/copyright.
+(XEN) 
+(XEN) Debian GNU/Linux comes with ABSOLUTELY NO WARRANTY, to the extent
+(XEN) permitted by applicable law.
+(XEN) Last login: Sun Mar 17 00:49:51 GMT 2024 on tty1
+(XEN) pi@raspberrypi:~$ 
+pi@raspberrypi:~$ 
+pi@raspberrypi:~$ sudo su
+root@raspberrypi:/home/pi# ifconfig eth0 192.168.0.1
+root@raspberrypi:/home/pi# ping 192.168.0.2
+PING 192.168.0.2 (192.168.0.2) 56(84) bytes of data.
+(XEN) 64 bytes from 192.168.0.2: icmp_seq=1 ttl=64 time=5.27 ms
+(XEN) 64 bytes from 192.168.0.2: icmp_seq=2 ttl=64 time=0.368 ms
+(XEN) ^C
+(XEN) --- 192.168.0.2 ping statistics ---
+(XEN) 2 packets transmitted, 2 received, 0% packet loss, time 1002ms
+(XEN) rtt min/avg/max/mdev = 0.368/2.819/5.270/2.451 ms
+(XEN) root@raspberrypi:/home/pi#
+```
 
