@@ -101,7 +101,7 @@ Get [ImageBuilder](https://gitlab.com/ViryaOS/imagebuilder/-/tree/master) will b
 
 Download `ImageBuilder` configuration file [ib_linux_domd.config](./files/xen_dom0less/ib_linux_domd.config) in `ImageBuilder` folder.
 
-Download `ImageBuilder` TODO:** ib_boot_extra.source** file containing extra u-boot commands to be added to the boot script before the boot command in `ImageBuilder` folder.
+Download `ImageBuilder` [ib_boot_extra.source](./files/xen_dom0less/ib_boot_extra.source) file containing extra u-boot commands to be added to the boot script before the boot command in `ImageBuilder` folder.
 
 # U-boot
 
@@ -155,7 +155,6 @@ index 875b905be102..3351a494e4e7 100644
 ```
 
 2. Apply fix to **sdhci-brcmstb** MMC driver to fix boot without pinctrls:
-TODO: link on patch
 
 ```diff
 diff --git a/drivers/mmc/host/sdhci-brcmstb.c b/drivers/mmc/host/sdhci-brcmstb.c
@@ -217,7 +216,7 @@ In this exercise Zephyr Dom0 is actually a NOP - it only started and prints "Hel
 
 # Xen Passthrough device tree
 
-Download `ImageBuilder` Xen Passthrough device tree file TODO:** linux_mmc_eth_passthrough.dts** in `ImageBuilder` folder.
+Download `ImageBuilder` Xen Passthrough device tree file [linux_mmc_eth_passthrough.dts](./files/xen_dom0less/linux_mmc_eth_passthrough.dts): in `ImageBuilder` folder.
 
 Use `DTC` compiler to build 'Xen Passthrough device tree'
 
