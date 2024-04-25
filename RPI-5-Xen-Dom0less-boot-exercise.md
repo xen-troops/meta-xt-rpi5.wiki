@@ -99,7 +99,7 @@ For this exercise to run following item should be created/prepared:
 
 Get [ImageBuilder](https://gitlab.com/ViryaOS/imagebuilder/-/tree/master) will be used to create boot script.
 
-Download `ImageBuilder` configuration file TODO:** ib_linux_domd.config** in `ImageBuilder` folder.
+Download `ImageBuilder` configuration file [ib_linux_domd.config](./files/xen_dom0less/ib_linux_domd.config) in `ImageBuilder` folder.
 
 Download `ImageBuilder` TODO:** ib_boot_extra.source** file containing extra u-boot commands to be added to the boot script before the boot command in `ImageBuilder` folder.
 
