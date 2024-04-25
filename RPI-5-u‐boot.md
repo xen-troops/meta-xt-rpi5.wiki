@@ -83,7 +83,7 @@ setenv xen_addr_r 0x02700000
 fatload mmc 0 ${kernel_addr_r} kernel_2712.img
 
 fdt addr ${fdt_addr}
-fdt resize 2096
+fdt resize 2048
 fdt chosen
 
 fdt set /chosen \#address-cells <1>
