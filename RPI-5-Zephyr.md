@@ -20,18 +20,10 @@ west build -b rpi_5 -p always samples/hello_world
 
 ## Zephyr Dom0 `samples/hello_world` build
 
-There are two options to build Zephyr with XEN (Dom0) support:
-
-1. using snippet **xen_dom0**
+To build Zephyr with XEN (Dom0) support use snippet **xen_dom0**
 
 ```
 west build -b rpi_5 -p always -S xen_dom0 samples/hello_world/
-```
-
-2. using XEN specific board
-
-```
-west build -b rpi_5_xen_dom0 -p always samples/hello_world
 ```
 
 # Native Zephyr boot on RPI5
@@ -44,7 +36,7 @@ In RPI5 **config.txt** file select **zephyr.bin** binary to boot it instead of s
 [all]
 enable_uart=1
 uart_2ndstage=1
-kernel=u-boot.bin
+kernel=zephyr.bin
 ```
 
 # Zephyr boot under XEN from u-boot as Dom0
@@ -64,8 +56,8 @@ setenv xen_addr_r 0x02700000
 
 fatload mmc 0 ${kernel_addr_r} zephyr.bin
 
-fdt addr ${fdt_addr} 0x40000
-fdt resize
+fdt addr ${fdt_addr}
+fdt resize 2048
 fdt chosen
 
 fdt set /chosen \#address-cells <1>
@@ -235,7 +227,7 @@ so **hypervisor** node for Zephyr should be defined like:
 Zephyr has to be built with memory range where **XEN** relocating Zephyr binary. Look for below line in **XEN** log:
 
 ```
-(XEN) Loading zImage from 0000000000080000 to 0000000060000000-0000000060038004
+(XEN) BANK[0] 0x00000060000000-0x00000080000000 (512MB)
 ```
 
 so memory for Zephyr should be defined like:
