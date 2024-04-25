@@ -201,12 +201,12 @@ In **zephyr-dom0-xt** add domains configuration file `boards/rpi_5_xen_dom0.over
 
 # Dom1 preparation
 
-The **Xen** **Dom1** is Zephyr `samples/basic/blinky` application, which shell be built using test RPI 5 platform **rpi_5_xen_domd**, as it uses real GPIO HW "/soc/gpio@7d517c00" which is passed through to **Dom1** by Zephyr **Dom0** and **Xen**. 
+The **Xen** **Dom1** is Zephyr `samples/basic/blinky` application, which shell be built using test RPI 5 snippet **rpi_5_xen_domd**, as it uses real GPIO HW "/soc/gpio@7d517c00" which is passed through to **Dom1** by Zephyr **Dom0** and **Xen**. 
 
 Use below command to build **Dom1** Zephyr Blinky application:
 
 ```
-west build -b rpi_5_xen_domd -p always samples/basic/blinky
+west build -b xenvm -p always -S rpi_5_xen_domd samples/basic/blinky
 ```
 
 Once build is finished copy `zephyr.bin` into the `zephyr/zephyr-dom0-xt/prebuilt/zephyr_bl.bin`
@@ -228,7 +228,7 @@ Once build is finished copy `zephyr.bin` into the `zephyr/zephyr-dom0-xt/prebuil
 Use below command to build Zephyr **Dom0 zephyr-dom0-xt** application:
 
 ```
-west build -b rpi_5_xen_dom0 -p always zephyr-dom0-xt
+west build -b rpi_5 -p always -S xen_dom0 zephyr-dom0-xt
 ```
 
 Once build is finished copy `zephyr.bin` to RPI5 **bootfs** boot partition.
@@ -663,5 +663,3 @@ uart:~$ (XEN) DOM2: [00:00:00.000,000] <inf> xen_events: xen_events_init: events
 (XEN) DOM1: LED state: ON
 (XEN) DOM1: LED state: OFF
 ```
-
-
