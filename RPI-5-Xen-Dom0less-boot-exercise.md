@@ -101,6 +101,8 @@ Get [ImageBuilder](https://gitlab.com/ViryaOS/imagebuilder/-/tree/master) will b
 
 Download `ImageBuilder` configuration file TODO:** ib_linux_domd.config** in `ImageBuilder` folder.
 
+Download `ImageBuilder` TODO:** ib_boot_extra.source** file containing extra u-boot commands to be added to the boot script before the boot command in `ImageBuilder` folder.
+
 # U-boot
 
 Follow instructions in [RPI 5 u‐boot](https://github.com/xen-troops/meta-xt-rpi5/wiki/RPI-5-u%E2%80%90boot) to get u-boot binary and boot it.
@@ -124,5 +126,148 @@ index e69de29bb2..66e45a743f 100644
 ```
 
 # RPI 5 Linux kernel
+
+## Sources
+
+**repo:** https://github.com/raspberrypi/linux.git
+
+**branch:** rpi-6.6.y
+
+**commit:** 37573248884ec252165a246df21642c52573f013
+
+## Adaptation
+
+Apply below changes before building `RPI 5 Linux kernel`:
+
+1. Enable XEN support
+
+```diff
+diff --git a/arch/arm64/configs/bcm2712_defconfig b/arch/arm64/configs/bcm2712_defconfig
+index 875b905be102..3351a494e4e7 100644
+--- a/arch/arm64/configs/bcm2712_defconfig
++++ b/arch/arm64/configs/bcm2712_defconfig
+@@ -1673,3 +1673,5 @@ CONFIG_SCHED_TRACER=y
+ CONFIG_BLK_DEV_IO_TRACE=y
+ # CONFIG_UPROBE_EVENTS is not set
+ # CONFIG_STRICT_DEVMEM is not set
++
++CONFIG_XEN=y
+```
+
+2. Apply fix to **sdhci-brcmstb** MMC driver to fix boot without pinctrls:
+TODO: link on patch
+
+```diff
+diff --git a/drivers/mmc/host/sdhci-brcmstb.c b/drivers/mmc/host/sdhci-brcmstb.c
+index 61cea31cc891..13b522031fb2 100644
+--- a/drivers/mmc/host/sdhci-brcmstb.c
++++ b/drivers/mmc/host/sdhci-brcmstb.c
+@@ -553,16 +553,17 @@ static int sdhci_brcmstb_probe(struct platform_device *pdev)
+        priv->pinctrl = devm_pinctrl_get(&pdev->dev);
+        if (IS_ERR(priv->pinctrl)) {
+                        no_pinctrl = true;
+-       }
+-       priv->pins_default = pinctrl_lookup_state(priv->pinctrl, "default");
+-       if (IS_ERR(priv->pins_default)) {
+-                       dev_dbg(&pdev->dev, "No pinctrl default state\n");
+-                       no_pinctrl = true;
+-       }
+-       priv->pins_sdex = pinctrl_lookup_state(priv->pinctrl, "sd-express");
+-       if (IS_ERR(priv->pins_sdex)) {
+-                       dev_dbg(&pdev->dev, "No pinctrl sd-express state\n");
+-                       no_pinctrl = true;
++       } else {
++               priv->pins_default = pinctrl_lookup_state(priv->pinctrl, "default");
++               if (IS_ERR(priv->pins_default)) {
++                               dev_dbg(&pdev->dev, "No pinctrl default state\n");
++                               no_pinctrl = true;
++               }
++               priv->pins_sdex = pinctrl_lookup_state(priv->pinctrl, "sd-express");
++               if (IS_ERR(priv->pins_sdex)) {
++                               dev_dbg(&pdev->dev, "No pinctrl sd-express state\n");
++                               no_pinctrl = true;
++               }
+        }
+        if (no_pinctrl || !priv->sde_ioaddr || !priv->sde_ioaddr2) {
+                priv->pinctrl = NULL;
+```
+
+## Build
+
+Run below commands to build `RPI 5 Linux kernel`:
+
+```sh
+make ARCH=arm64 CROSS_COMPILE=/home/grygorii/zephyr-sdk-0.16.3/aarch64-zephyr-elf/bin/aarch64-zephyr-elf- bcm2712_defconfig
+make ARCH=arm64 CROSS_COMPILE=<path>/zephyr-sdk-0.16.3/aarch64-zephyr-elf/bin/aarch64-zephyr-elf-
+```
+
+## Deploy
+
+Once build is finished copy:
+- `arch/arm64/boot/Image.gz` kernel binary to `ImageBuilder` folder and rename it to `kernel_2712.img';
+- `arch/arm64/boot/dts/broadcom/bcm2712-rpi-5-b.dtb` device tree binary to `ImageBuilder` folder.
+
+# Zephyr Dom0
+
+Follow instructions in [RPI 5 Zephyr](https://github.com/xen-troops/meta-xt-rpi5/wiki/RPI-5-Zephyr) to build Zephyr Dom0 `samples/hello_world` application.
+
+Once build is finished copy `zephyr.bin` binary to `ImageBuilder` folder.
+
+In this exercise Zephyr Dom0 is actually a NOP - it only started and prints "Hello world!".
+
+# Xen Passthrough device tree
+
+Download `ImageBuilder` Xen Passthrough device tree file TODO:** linux_mmc_eth_passthrough.dts** in `ImageBuilder` folder.
+
+Use `DTC` compiler to build 'Xen Passthrough device tree'
+
+```bash
+dtc linux_mmc_eth_passthrough.dts -o linux_mmc_eth_passthrough.dtb
+```
+
+# Prepare Xen dom0less u-boot script
+
+Once you are here there `ImageBuilder` folder should contain following files:
+
+```
+bcm2712-rpi-5-b.dtb
+ib_boot_extra.source
+ib_linux_domd.config
+initrd_domU1
+kernel_2712.img
+linux_mmc_eth_passthrough.dtb
+linux_mmc_eth_passthrough.dts
+xen
+zephyr.bin
+```
+
+Run below command to generate Xen dom0less u-boot script:
+
+```bash
+bash ./scripts/uboot-script-gen -c ib_linux_domd.config -d .
+```
+
+It should generate two files `boot.scr` and `boot.source`, and produce output like below:
+```
+Generated uboot script boot.scr, to be loaded at address 0xC00000:
+fatload mmc 0 0xC00000 boot.scr; source 0xC00000
+```
+
+# RPI 5 Xen dom0less boot
+
+It is expected that RPI 5 already configured to boot **u-boot**.
+
+To perform `Xen dom0less boot' copy below files to RPI 5 **bootfs** boot partition:
+```
+boot.scr
+bcm2712-rpi-5-b.dtb
+initrd_domU1
+kernel_2712.img
+linux_mmc_eth_passthrough.dtb
+xen
+zephyr.bin
+```
+
+Boot RPI 5 - it may pick up and start boot script automatically or above command `fatload mmc 0 0xC00000 boot.scr; source 0xC00000` can be used from **u-boot** command line.
 
 
