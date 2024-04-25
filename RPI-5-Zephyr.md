@@ -6,9 +6,9 @@
 
 Based on:
 
-**repo:** https://github.com/Deedone/zephyr
+**repo:** https://github.com/xen-troops/zephyr.git
 
-**branch:** zephyr-v3.6.0-xt-v7
+**branch:** rpi5_dev
 
 # Zephyr build
 
