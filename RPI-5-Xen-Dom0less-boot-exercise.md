@@ -226,7 +226,33 @@ dtc linux_mmc_eth_passthrough.dts -o linux_mmc_eth_passthrough.dtb
 
 # ramdisk
 
-TODO
+Use miniramfs, run below:
+```bash
+wget https://dl-cdn.alpinelinux.org/alpine/v3.18/releases/aarch64/alpine-minirootfs-3.18.5-aarch64.tar.gz
+
+mkdir -p rootfs
+cd rootfs
+tar xzf ../alpine-minirootfs-3.18.5-aarch64.tar.gz
+```
+
+Create init file with content:
+```
+#!/bin/sh
+mount -t proc proc /proc
+mount -t sysfs sysfs /sys
+mount -t devtmpfs devtmpfs /dev
+# Set loglevel to debug to see the messages from the module on the console
+echo \"7\" > /proc/sys/kernel/printk
+/bin/sh
+```
+
+Then run commands:
+```
+chmod +x init
+find . | cpio --create --format='newc' | gzip > ../initrd_domU1
+```
+
+Copy `initrd_domU1` binary to `ImageBuilder` folder.
 
 # Prepare Xen dom0less u-boot script
 
