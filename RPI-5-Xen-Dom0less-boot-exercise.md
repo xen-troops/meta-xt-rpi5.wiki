@@ -197,7 +197,7 @@ index 61cea31cc891..13b522031fb2 100644
 Run below commands to build `RPI 5 Linux kernel`:
 
 ```sh
-make ARCH=arm64 CROSS_COMPILE=/home/grygorii/zephyr-sdk-0.16.3/aarch64-zephyr-elf/bin/aarch64-zephyr-elf- bcm2712_defconfig
+make ARCH=arm64 CROSS_COMPILE=<path>/zephyr-sdk-0.16.3/aarch64-zephyr-elf/bin/aarch64-zephyr-elf- bcm2712_defconfig
 make ARCH=arm64 CROSS_COMPILE=<path>/zephyr-sdk-0.16.3/aarch64-zephyr-elf/bin/aarch64-zephyr-elf-
 ```
 
