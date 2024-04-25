@@ -216,7 +216,7 @@ In this exercise Zephyr Dom0 is actually a NOP - it only started and prints "Hel
 
 # Xen Passthrough device tree
 
-Download `ImageBuilder` Xen Passthrough device tree file [linux_mmc_eth_passthrough.dts](./files/xen_dom0less/linux_mmc_eth_passthrough.dts): in `ImageBuilder` folder.
+Download `ImageBuilder` Xen Passthrough device tree file [linux_mmc_eth_passthrough.dts](./files/xen_dom0less/linux_mmc_eth_passthrough.dts) in `ImageBuilder` folder. Ensure file name is **linux_mmc_eth_passthrough.dts**.
 
 Use `DTC` compiler to build 'Xen Passthrough device tree'
 
