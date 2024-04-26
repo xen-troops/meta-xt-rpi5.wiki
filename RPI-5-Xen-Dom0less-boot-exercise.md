@@ -628,7 +628,7 @@ fdt rm /soc/nvmem_mac
 The correct approach for **nvmem_*** is to NOT add them in DT, first of all, as those are FW based software "devices", so shell be added through MFD path. Even if they are added in DT - they shell be placed under `firmware` node with of_platform_populate() call.
 This is actually valid for ALL FW based software "devices".
 
-# PCI2 MSI is not XEN compatible
+## PCI2 MSI is not XEN compatible
 
 The MSI parent for `pcie2: pcie@120000` is set to point at some `mip0: msi-controller@130000`:
 ```
