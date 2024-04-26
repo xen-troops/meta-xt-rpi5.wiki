@@ -598,7 +598,7 @@ PING 192.168.0.2 (192.168.0.2) 56(84) bytes of data.
 
 There are 3 UART devices in RPI5 DT bcm2712.dtsi defined with the same IRQ=121 (uart0: serial@7d001000,	uart2: serial@7d001400 and 		uart5: serial@7d001a00). The Xen doesn't understand that when `uart0` is used as Xen console and fails with indication of "already in use irq".
 
-**Workaround** is to delete `uart2` and `uart5` nodes from DT. Applied in ib_boot_extra.source as:
+**Workaround** is to delete `uart2` and `uart5` nodes from DT. Applied in `ib_boot_extra.source` as:
 ```
 fdt rm /soc/serial@7d001400 
 fdt rm /soc/serial@7d001a00
@@ -608,7 +608,7 @@ fdt rm /soc/serial@7d001a00
 
 This issue is triggered in Xen `dom0less` boot mode when all domains are configured to use emulated VUART vpl011. During boot Xen complains with message "vpl011: Can't re-use the Xen UART MMIO region as it is too small.\n"
 
-**Workaround** is to adjust `uart0` regs size to XEN_PAGE. Applied in ib_boot_extra.source as:
+**Workaround** is to adjust `uart0` regs size to XEN_PAGE. Applied in `ib_boot_extra.source` as:
 ```
 fdt set /soc/serial@7d001000 reg <0x7d001000 0x1000 >
 ```
@@ -617,7 +617,7 @@ fdt set /soc/serial@7d001000 reg <0x7d001000 0x1000 >
 
 This issue introduced by commit ec2216edd465 ("nvmem: raspberrypi: Enable nvmem otp driver through DT") in RPI 5 Kernel. That "smart" RPI 5 developer added **nvmem_*** DT nodes under DT `/soc` path, which use absolutely wrong `regs` format, so XEN fails with "Unable to retrieve address 0 for /soc/nvmem_otp".
 
-**Workaround** is to delete buggy **nvmem_*** DT nodes. Applied in ib_boot_extra.source as:
+**Workaround** is to delete buggy **nvmem_*** DT nodes. Applied in `ib_boot_extra.source` as:
 ```
 fdt rm /soc/nvmem_otp
 fdt rm /soc/nvmem_cust
@@ -625,7 +625,43 @@ fdt rm /soc/nvmem_priv
 fdt rm /soc/nvmem_mac
 ```
 
-The correct approach for **nvmem_*** is to NOT add them in DT, first of all, as those are FW based software "devices", so shell be added through MFD path. Even if they are added in DT - they shell be placed under `firmware` with of_platform_populate() call.
-This is actually valid for ALL FW based software "devices"
+The correct approach for **nvmem_*** is to NOT add them in DT, first of all, as those are FW based software "devices", so shell be added through MFD path. Even if they are added in DT - they shell be placed under `firmware` node with of_platform_populate() call.
+This is actually valid for ALL FW based software "devices".
 
+# PCI2 MSI is not XEN compatible
 
+The MSI parent for `pcie2: pcie@120000` is set to point at some `mip0: msi-controller@130000`:
+```
+		pcie2: pcie@120000 {
+			compatible = "brcm,bcm2712-pcie";
+...
+			msi-controller;
+			msi-parent = <&mip0>;
+                }
+
+		mip0: msi-controller@130000 {
+			compatible = "brcm,bcm2712-mip-intc";
+			reg = <0x10 0x00130000  0x0 0xc0>;
+			msi-controller;
+			interrupt-controller;
+			#interrupt-cells = <2>;
+			brcm,msi-base-spi = <128>;
+			brcm,msi-num-spis = <64>;
+			brcm,msi-offset = <0>;
+			brcm,msi-pci-addr = <0xff 0xfffff000>;
+		};
+```
+
+But the `mip0: msi-controller@130000` doesn't have IRQs defined in the standard way and instead uses custom properties: `brcm,msi-base-spi` to define GIC IRQ offset, and `brcm,msi-num-spis` to define number of GIC IRQs to use. The Xen doesn't understand this and so can't map interrupts to DomU in case of 'xen,passthrough'.
+
+The attempt to add correct `interrupts` property to the `mip0: msi-controller@130000` has failed - no IRQs received by `macb 1f00100000.ethernet`. Reason unknown.
+
+**Workaround**: luckily the `msi-parent' for `pcie2: pcie@120000` can be set to point at `pcie2` node itself. With such configuration `macb 1f00100000.ethernet` IRQ are working properly and ping passed. Applied in `linux_mmc_eth_passthrough.dts` as:
+```
+		pciex: pcie@1000120000 {
+...
+//			msi-parent = <&mip0>;
+			msi-parent = <&pciex>;
+...
+                };
+```
