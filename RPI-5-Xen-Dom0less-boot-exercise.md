@@ -592,4 +592,40 @@ PING 192.168.0.2 (192.168.0.2) 56(84) bytes of data.
 (XEN) rtt min/avg/max/mdev = 0.368/2.819/5.270/2.451 ms
 (XEN) root@raspberrypi:/home/pi#
 ```
+# RPI 5 XEN specific issues & workarounds
+
+## Shared "arm,pl011" IRQ vs Xen console
+
+There are 3 UART devices in RPI5 DT bcm2712.dtsi defined with the same IRQ=121 (uart0: serial@7d001000,	uart2: serial@7d001400 and 		uart5: serial@7d001a00). The Xen doesn't understand that when `uart0` is used as Xen console and fails with indication of "already in use irq".
+
+**Workaround** is to delete `uart2` and `uart5` nodes from DT. Applied in ib_boot_extra.source as:
+```
+fdt rm /soc/serial@7d001400 
+fdt rm /soc/serial@7d001a00
+```
+
+## "arm,pl011" regs not Xen page aligned
+
+This issue is triggered in Xen `dom0less` boot mode when all domains are configured to use emulated VUART vpl011. During boot Xen complains with message "vpl011: Can't re-use the Xen UART MMIO region as it is too small.\n"
+
+**Workaround** is to adjust `uart0` regs size to XEN_PAGE. Applied in ib_boot_extra.source as:
+```
+fdt set /soc/serial@7d001000 reg <0x7d001000 0x1000 >
+```
+
+## Wrong regs in RPI 5 DT for nvmem_* nodes
+
+This issue introduced by commit ec2216edd465 ("nvmem: raspberrypi: Enable nvmem otp driver through DT") in RPI 5 Kernel. That "smart" RPI 5 developer added **nvmem_*** DT nodes under DT `/soc` path, which use absolutely wrong `regs` format, so XEN fails with "Unable to retrieve address 0 for /soc/nvmem_otp".
+
+**Workaround** is to delete buggy **nvmem_*** DT nodes. Applied in ib_boot_extra.source as:
+```
+fdt rm /soc/nvmem_otp
+fdt rm /soc/nvmem_cust
+fdt rm /soc/nvmem_priv
+fdt rm /soc/nvmem_mac
+```
+
+The correct approach for **nvmem_*** is to NOT add them in DT, first of all, as those are FW based software "devices", so shell be added through MFD path. Even if they are added in DT - they shell be placed under `firmware` with of_platform_populate() call.
+This is actually valid for ALL FW based software "devices"
+
 
