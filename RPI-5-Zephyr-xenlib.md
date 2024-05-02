@@ -30,15 +30,7 @@ zephyr_proj/
 |- zephyr-xenlib/  <-------
 ```
 
-3. the below commits from pull request https://github.com/xen-troops/zephyr-xenlib/pull/53 have to be applied on top of **zephyr-xenlib** project:
-
-```
-  zephyr: Add _POSIX_C_SOURCE definition to fix build
-  zephyr: Switch to new barrier API
-  xen-dom-mgmt: Use DIV_ROUND_UP instead of ceiling_fraction
-```
-
-4. In **Zephyr** project enable below Kconfig options:
+3. In **Zephyr** project enable below Kconfig options:
 
 ```
 CONFIG_XEN_REGIONS=y
@@ -47,7 +39,7 @@ CONFIG_COMMON_LIBC_MALLOC=y
 CONFIG_XEN_EVENTS=y
 ```
 
-5. In **Zephyr** project enable below Kconfig options on top of **samples/hello_world** (or any other application) to test build of **zephyr-xenlib**:
+4. In **Zephyr** project enable below Kconfig options on top of **samples/hello_world** (or any other application) to test build of **zephyr-xenlib**:
 
 ```
 CONFIG_HEAP_MEM_POOL_SIZE=16384
