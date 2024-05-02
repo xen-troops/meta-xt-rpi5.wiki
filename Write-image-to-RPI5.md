@@ -15,6 +15,10 @@ https://www.raspberrypi.com/documentation/computers/getting-started.html
 
 This change should be done to config.txt on sd card
 
+## Add the following line to config.txt if system reboots by watchdog on start:
+
+   dtparam=watchdog=off
+
 to see bootloader please add the following
 
   uart_2ndstage=1
