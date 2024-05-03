@@ -62,9 +62,9 @@ Boot process:
 
 Update Zephyr sources from:
 
-**repo:** https://github.com/GrygiriiS/zephyr.git
+**repo:** https://github.com/xen-troops/zephyr.git
 
-**branch:** zephyr-v3.6.0-xt-rpi5-dom0-wip
+**branch:** rpi5_dev
 
 # Zephyr zephyr-dom0-xt Dom0 application
 
