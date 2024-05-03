@@ -4,6 +4,8 @@
 
 **branch:** main
 
+**commit:** 49a51e55de9ae989fc424c09e692353652c572ee
+
 # Zephyr xenlib build
 
 1. In **Zephyr** source project folder add below file named **zephyr-xenlib.yaml** into the folder **submanifests/**
