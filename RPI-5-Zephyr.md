@@ -1,11 +1,5 @@
 # Zephyr sources
 
-**repo:** https://github.com/GrygiriiS/zephyr.git
-
-**branch:** zephyr-v3.6.0-xt-rpi5-dom0-wip
-
-Based on:
-
 **repo:** https://github.com/xen-troops/zephyr.git
 
 **branch:** rpi5_dev
