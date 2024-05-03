@@ -68,6 +68,11 @@ fdt rm /soc/serial@7d001a00
 
 fdt set /soc/gpio@7d517c00 xen,passthrough
 
+fdt rm /soc/nvmem_otp
+fdt rm /soc/nvmem_cust
+fdt rm /soc/nvmem_priv
+fdt rm /soc/nvmem_mac
+
 fdt print /chosen
 printenv
 
