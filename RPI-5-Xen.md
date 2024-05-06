@@ -9,6 +9,7 @@
 Follow instructions in **INSTALL** document.
 
 ```
+make XEN_TARGET_ARCH=arm64 CROSS_COMPILE=<path>/zephyr-sdk-0.16.3/aarch64-zephyr-elf/bin/aarch64-zephyr-elf- arm64_defconfig
 make XEN_TARGET_ARCH=arm64 CROSS_COMPILE=<path>/zephyr-sdk-0.16.3/aarch64-zephyr-elf/bin/aarch64-zephyr-elf- DESTDIR=build
 ```
 
@@ -172,5 +173,18 @@ Then the Zephyr DomUs can start using **vuart** "arm,sbsa-uart" by adding corres
            current-speed = <115200>;
     };
 ```
+
+# XEN enable early printk
+
+To enable early console enable below Kconfig options:
+```
+CONFIG_EARLY_UART_CHOICE_PL011=y
+CONFIG_EARLY_UART_PL011=y
+CONFIG_EARLY_PRINTK=y
+CONFIG_EARLY_UART_BASE_ADDRESS=0x107d001000
+CONFIG_EARLY_UART_PL011_BAUD_RATE=0
+CONFIG_EARLY_UART_PL011_MMIO32=y
+```
+
 
 
