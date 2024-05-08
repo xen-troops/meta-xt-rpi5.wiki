@@ -15,6 +15,15 @@ Dom0less DomD configuration.
 4. [linux_mmc_eth_usb_passthrough.dts](./files/xen_dom0less/linux_mmc_eth_usb_passthrough.dts) -
    Partial device tree for DomD with USB nodes enabled.
 
+It is possible to leave MMC assigned to Dom0. In this case DomD can be
+booted only via USB or NFS. For such setup you need to use different
+configuration file and different device tree:
+
+3. [ib_linux_domd_usb_no_mmc.config](./files/xen_dom0less/ib_linux_domd_usb_no_mmc.config) -
+   Imagebuilder config tailored for DomD USB boot.
+4. [linux_eth_usb_passthrough.dts](./files/xen_dom0less/linux_eth_usb_passthrough.dts) -
+   Partial device tree for DomD with USB nodes enabled.
+
 # Preparing artifacts
 
 1. Compile pass-thru DTB: `dtc -I dts -O dtb -o linux_mmc_eth_usb_passthrough.dtb linux_mmc_eth_usb_passthrough.dts`:
@@ -51,6 +60,9 @@ fatload mmc 0 0xC00000 boot.scr; source 0xC00000
 4. You can use all other artifacts from
    [RPI-5-Xen-Dom0less-boot-exercise](https://github.com/xen-troops/meta-xt-rpi5/wiki/RPI-5-Xen-Dom0less-boot-exercise)
 
+If you want to leave MMC assigned to Dom0 use alternative config file
+`ib_linux_domd_usb_no_mmc.config`
+
 # Preparing boot SD card
 
 It is expected that you already has USB stick with DomD rootfs. Also
@@ -58,8 +70,9 @@ it is expected that you have working setup described in
 [RPI-5-Xen-Dom0less-boot-exercise](https://github.com/xen-troops/meta-xt-rpi5/wiki/RPI-5-Xen-Dom0less-boot-exercise)
 on your SD card.
 
-Write new `boot.scr` and `linux_mmc_eth_usb_passthrough.dtb` to the SD
-card.
+Write new `boot.scr` and `linux_mmc_eth_usb_passthrough.dtb` (or
+`linux_eth_usb_passthrough.dtb` if you wish to leave MMC assigned to
+Dom0) to the SD card.
 
 # Booting
 
