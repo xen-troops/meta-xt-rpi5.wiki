@@ -135,19 +135,18 @@ https://github.com/xen-troops/meta-xt-rpi5/wiki/RPI-5-Zephyr#zephyr-boot-under-x
 
 Run ``xu config_list`` to see list of available configurations:
 
-.. code-block:: console
-
+```
     uart:~$ xu config_list
     rpi_5_domd
     rpi_5_domu
+```
 
 ## Dom0 create Dom1
 
 Create Dom1 by using ``xu create`` with DomD configuration and Xen domainId ``-d 1``.
 Note the `zephyr-xenlib`_ starts automatically domain with Xen domainId ``1``.
 
-.. code-block:: console
-
+```
     uart:~$ xu create rpi_5_domd -d 1
     W: Domain device tree generation is not supported
     I: rambase = 40000000, ramsize = 16777216
@@ -159,13 +158,13 @@ Note the `zephyr-xenlib`_ starts automatically domain with Xen domainId ``1``.
     (XEN) common/grant_table.c:1909:d1v0 Expanding d1 grant table from 1 to 2 frames
     ...
     (XEN) common/grant_table.c:1909:d1v0 Expanding d1 grant table from 15 to 16 frames
+```
 
 ## Dom0 create Dom2
 
 Create Dom2 by using ``xu create`` with DomU configuration and Xen domainId ``-d 2``.
 
-.. code-block:: console
-
+```
     uart:~$ xu create rpi_5_domu -d 2
     W: Domain device tree generation is not supported
     I: rambase = 40000000, ramsize = 16777216
@@ -176,6 +175,7 @@ Create Dom2 by using ``xu create`` with DomU configuration and Xen domainId ``-d
     To unpause issue: xu unpause 2
 
     uart:~$ xu unpause 2
+```
 
 ## Dom0 zephyr-dom0-xt attach Dom1/2 console
 
