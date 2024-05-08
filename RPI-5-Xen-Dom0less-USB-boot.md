@@ -43,7 +43,7 @@ Warning messages are expected.
    ib_linux_domd_usb.config -d .`:
 
 ```
-$ bash ./scripts/uboot-script-gen -c ib_linux_domd_usb.config -d .
+$ bash ./scripts/uboot-script-gen -c ib_linux_domd_usb_boot.config -d .
 Generated uboot script boot.scr, to be loaded at address 0xC00000:
 fatload mmc 0 0xC00000 boot.scr; source 0xC00000
 ```
