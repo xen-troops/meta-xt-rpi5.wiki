@@ -131,7 +131,7 @@ Once build is finished copy `zephyr.bin` to RPI5 **bootfs** boot partition.
 Follow instructions in [Zephyr boot under XEN from u-boot using boot script](
 https://github.com/xen-troops/meta-xt-rpi5/wiki/RPI-5-Zephyr#zephyr-boot-under-xen-from-u-boot-using-boot-script) to boot the system.
 
-# Dom0 get list of available configurations
+## Dom0 get list of available configurations
 
 Run ``xu config_list`` to see list of available configurations:
 
@@ -141,7 +141,7 @@ Run ``xu config_list`` to see list of available configurations:
     rpi_5_domd
     rpi_5_domu
 
-# Dom0 create Dom1
+## Dom0 create Dom1
 
 Create Dom1 by using ``xu create`` with DomD configuration and Xen domainId ``-d 1``.
 Note the `zephyr-xenlib`_ starts automatically domain with Xen domainId ``1``.
@@ -160,7 +160,7 @@ Note the `zephyr-xenlib`_ starts automatically domain with Xen domainId ``1``.
     ...
     (XEN) common/grant_table.c:1909:d1v0 Expanding d1 grant table from 15 to 16 frames
 
-# Dom0 create Dom2
+## Dom0 create Dom2
 
 Create Dom2 by using ``xu create`` with DomU configuration and Xen domainId ``-d 2``.
 
@@ -177,7 +177,7 @@ Create Dom2 by using ``xu create`` with DomU configuration and Xen domainId ``-d
 
     uart:~$ xu unpause 2
 
-# Dom0 zephyr-dom0-xt attach Dom1/2 console
+## Dom0 zephyr-dom0-xt attach Dom1/2 console
 
 To see **Dom1** console run command (to exit console press `Ctrl-]`):
 
@@ -231,7 +231,7 @@ thread_b: Hello World from cpu 0 on xenvm!
 Detached from console
 ```
 
-# Dom0 zephyr-dom0-xt domain control
+## Dom0 zephyr-dom0-xt domain control
 
 ```
 # domain 1 pause
