@@ -70,14 +70,14 @@ Update Zephyr sources from:
 
 ## zephyr-dom0-xt sources
 
-**repo:** git@github.com:xakep-amatop/zephyr-dom0-xt.git
+**repo:** https://github.com/GrygiriiS/zephyr-dom0-xt.git
 
-**branch:** wip_dom0-xt_gen3-gen4
+**branch:** dom0-xt_rpi_5_dev_v1
 
 Checkout and add **zephyr-dom0-xt** in Zephyr as Git submodule:
 
 ```
-git submodule add -b wip_dom0-xt_gen3-gen4 git@github.com:xakep-amatop/zephyr-dom0-xt.git
+git submodule add -b dom0-xt_rpi_5_dev_v1 https://github.com/GrygiriiS/zephyr-dom0-xt.git
 ```
 
 The **zephyr-dom0-xt** will be placed at:
@@ -91,114 +91,6 @@ The **zephyr-dom0-xt** will be placed at:
 |- zephyr-xenlib/  
 ```
 
-Go to the **zephyr-dom0-xt** folder and apply below diff [0001-HACK-zephyr-dom0-xt-enable-2-zephyr-domu-cfg.patch](./files/zephyr-dom0-xt/0001-HACK-zephyr-dom0-xt-enable-2-zephyr-domu-cfg.patch):
-
-
-```diff
-diff --git a/Kconfig b/Kconfig
-index 1342a6e..c73bd3d 100644
---- a/Kconfig
-+++ b/Kconfig
-@@ -9,17 +9,17 @@ config DOMD_BIN_PATH
-        string "Location for Domain-D binary"
-        default "../prebuilt/Image-h3ulcb.bin" if BOARD_RCAR_H3ULCB_CA57
-        default "../prebuilt/Image-salvator.bin" if BOARD_RCAR_SALVATOR_XS_M3
--       default "../prebuilt/Image-spider.bin" if BOARD_RCAR_SPIDER
-+       default "../prebuilt/zephyr_bl.bin"
- 
- config DOMD_DTB_PATH
-        string "Location of Domain-D partial device-tree"
-        default "../prebuilt/r8a77951-h3ulcb-4x2g-kf-domd.dtb" if BOARD_RCAR_H3ULCB_CA57
-        default "../prebuilt/r8a77961-salvator-xs-2x4g-domd.dtb" if BOARD_RCAR_SALVATOR_XS_M3
--       default "../prebuilt/r8a779f0-spider-domd.dtb" if BOARD_RCAR_SPIDER
-+       default "../prebuilt/r8a779f0-spider-domd.dtb"
- 
- config DOMU_BIN_PATH
-        string "Location for Domain-U binary"
--       default "../prebuilt/domu.bin"
-+       default "../prebuilt/zephyr_h.bin"
- 
- config DOMU_DTB_PATH
-        string "Location of Domain-U partial device-tree"
-diff --git a/src/domu_cfgs.c b/src/domu_cfgs.c
-index 42f9164..c4ab7fc 100644
---- a/src/domu_cfgs.c
-+++ b/src/domu_cfgs.c
-@@ -108,7 +108,7 @@ static ssize_t get_domd_image_size(void *image_info, uint64_t *size)
-                .gnt_frames = DT_PROP(node_id, gnt_frames),                                        \
-                .cmdline = DT_PROP(node_id, cmdline),                                              \
-                                                                                                    \
--               .flags = (XEN_DOMCTL_CDF_hvm | XEN_DOMCTL_CDF_hap | XEN_DOMCTL_CDF_iommu),         \
-+               .flags = (XEN_DOMCTL_CDF_hvm | XEN_DOMCTL_CDF_hap ),         \
-                                                                                                    \
-                .tee_type = DT_PROP(node_id, tee),                                                 \
-                                                                                                    \
-```
-
-In **zephyr-dom0-xt** add domains configuration file `boards/rpi_5_xen_dom0.overlay`  [0002-HACK-zephyr-dom0-xt-add-rpi5-domain-cfg.patch](./files/zephyr-dom0-xt/0002-HACK-zephyr-dom0-xt-add-rpi5-domain-cfg.patch):
-
-```
-/*
- * Copyright (C) 2024 EPAM Systems, Inc.
- * SPDX-License-Identifier: Apache-2.0
- */
-#include <mem.h>
-
-/ {
-	domu_configs {
-		#address-cells = <1>;
-		#size-cells = <0>;
-
-		/* it is needed only for correct filling structures by macros */
-		iomem: iomem {
-			compatible = "xen,domu-iomem";
-			#iomem-cells = <3>;
-		};
-
-		domu@1 {
-			/*
-			 * Most of the properties of this one and children nodes are default and don't appear
-			 * in the resulting dts.
-			 *
-			 * Refer to 'xen,domu.yaml', 'xen,domu-vbd.yaml' and 'xen,domu-vif.yaml' for details.
-			 */
-			compatible = "xen,domu";
-			machine_dt_compat = "xen,xenvm";
-
-			reg = <0x1>;
-			mem_size = <DT_SIZE_M(16)>;
-			cmdline = "";
-
-			gic_version = <1>;
-			max_vcpus = <1>;
-			tee = <0>;
-
-			dt-passthrough = "/soc/gpio@7d517c00";
-
-			iomems = <&iomem 0x107D517 0x1 0x0>;
-
-			status = "okay";
-			gnt_frames = <32>;
-		};
-
-		domu@2 {
-			compatible = "xen,domu";
-			machine_dt_compat = "xen,xenvm";
-			reg = <2>;
-
-			cmdline = "";
-
-			mem_size = <DT_SIZE_M(16)>;
-			max_vcpus = <1>;
-			gic_version = <1>;
-
-			status = "okay";
-			gnt_frames = <32>;
-		};
-	};
-};
-```
-
 # Dom1 preparation
 
 The **Xen** **Dom1** is Zephyr `samples/basic/blinky` application, which shell be built using test RPI 5 snippet **rpi_5_xen_domd**, as it uses real GPIO HW "/soc/gpio@7d517c00" which is passed through to **Dom1** by Zephyr **Dom0** and **Xen**. 
@@ -209,7 +101,7 @@ Use below command to build **Dom1** Zephyr Blinky application:
 west build -b xenvm -p always -S rpi_5_xen_domd samples/basic/blinky
 ```
 
-Once build is finished copy `zephyr.bin` into the `zephyr/zephyr-dom0-xt/prebuilt/zephyr_bl.bin`
+Once build is finished copy `zephyr.bin` into the `zephyr/zephyr-dom0-xt/prebuilt/domd_img.bin`
 
 # Dom2 preparation
 
@@ -221,14 +113,15 @@ Use below command to build **Dom2** Zephyr Synchronization application:
 west build -b xenvm -p always samples/synchronization
 ```
 
-Once build is finished copy `zephyr.bin` into the `zephyr/zephyr-dom0-xt/prebuilt/zephyr_h.bin`
+Once build is finished copy `zephyr.bin` into the `zephyr/zephyr-dom0-xt/prebuilt/domu_img.bin`
 
 # Dom0 zephyr-dom0-xt preparation
 
 Use below command to build Zephyr **Dom0 zephyr-dom0-xt** application:
 
 ```
-west build -b rpi_5 -p always -S xen_dom0 zephyr-dom0-xt
+    west build -b rpi_5 -p always -S xen_dom0 zephyr-dom0-xt -- \
+    -DCONFIG_USE_DEFAULT_DOM_CFG=n -DCONFIG_DOM_CFG_NUMBER=2
 ```
 
 Once build is finished copy `zephyr.bin` to RPI5 **bootfs** boot partition.
@@ -238,12 +131,58 @@ Once build is finished copy `zephyr.bin` to RPI5 **bootfs** boot partition.
 Follow instructions in [Zephyr boot under XEN from u-boot using boot script](
 https://github.com/xen-troops/meta-xt-rpi5/wiki/RPI-5-Zephyr#zephyr-boot-under-xen-from-u-boot-using-boot-script) to boot the system.
 
+# Dom0 get list of available configurations
+
+Run ``xu config_list`` to see list of available configurations:
+
+.. code-block:: console
+
+    uart:~$ xu config_list
+    rpi_5_domd
+    rpi_5_domu
+
+# Dom0 create Dom1
+
+Create Dom1 by using ``xu create`` with DomD configuration and Xen domainId ``-d 1``.
+Note the `zephyr-xenlib`_ starts automatically domain with Xen domainId ``1``.
+
+.. code-block:: console
+
+    uart:~$ xu create rpi_5_domd -d 1
+    W: Domain device tree generation is not supported
+    I: rambase = 40000000, ramsize = 16777216
+    I: kernbase = 40000000 kernsize = 360452, dtbsize = 11058
+    I: kernsize_aligned = 2097152
+    I: DTB will be placed on addr = 0x40e00000
+    (XEN) memory_map:add: dom1 gfn=107d517 mfn=107d517 nr=1
+    uart:~$ (XEN) d1v0: vGICD: unhandled word write 0x000000ffffffff to ICACTIVER0
+    (XEN) common/grant_table.c:1909:d1v0 Expanding d1 grant table from 1 to 2 frames
+    ...
+    (XEN) common/grant_table.c:1909:d1v0 Expanding d1 grant table from 15 to 16 frames
+
+# Dom0 create Dom2
+
+Create Dom2 by using ``xu create`` with DomU configuration and Xen domainId ``-d 2``.
+
+.. code-block:: console
+
+    uart:~$ xu create rpi_5_domu -d 2
+    W: Domain device tree generation is not supported
+    I: rambase = 40000000, ramsize = 16777216
+    I: kernbase = 40000000 kernsize = 364548, dtbsize = 11058
+    I: kernsize_aligned = 2097152
+    I: DTB will be placed on addr = 0x40e00000
+    I: Created domain is paused
+    To unpause issue: xu unpause 2
+
+    uart:~$ xu unpause 2
+
 # Dom0 zephyr-dom0-xt attach Dom1/2 console
 
 To see **Dom1** console run command (to exit console press `Ctrl-]`):
 
 ```
-xu console_attach -d 1
+xu console 1
 ```
 
 The console output should be:
@@ -269,7 +208,7 @@ Detached from console
 To see **Dom2** console run command (to exit console press `Ctrl-]`):
 
 ```
-xu console_attach -d 2
+xu console 2
 ```
 
 The console output should be:
@@ -296,10 +235,10 @@ Detached from console
 
 ```
 # domain 1 pause
-xu pause -d 1
+xu pause 1
 
 # domain 1 unpause
-xu unpause -d 1
+xu unpause 1
 ```
 
 # Dom0 zephyr-dom0-xt log with default vuart "arm,sbsa-uart"
@@ -649,7 +588,7 @@ nf> xen_dom_mgmt: bootargs =
 [00:00:00.484,000] <inf> xen_dom_mgmt: kernsize_aligned = 2097152
 [00:00:00.484,000] <inf> xen_dom_mgmt: DTB will be placed on addr = 0x40e00000
 [00:00:00.486,000] <inf> xen_dom_mgmt: Created domain is paused
-To unpause issue: xu unpause -d 2
+To unpause issue: xu unpause 2
 uart:~$ (XEN) DOM2: [00:00:00.000,000] <inf> xen_events: xen_events_init: events inited
 (XEN) DOM2: 
 (XEN) DOM2: *** Booting Zephyr OS build v3.6.0-66-g1571b3bacf36 ***
