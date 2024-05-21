@@ -1,8 +1,23 @@
 # Build ARM-TF
 
 ## Overview
+Trusted Firmware-A (TF-A) provides a reference implementation of secure world software for [Armv7-A and Armv8-A](https://developer.arm.com/products/architecture/a-profile), including a [Secure Monitor](http://www.arm.com/products/processors/technologies/trustzone/tee-smc.php) executing at Exception Level 3 (EL3).
 
-git@github.com:lorc/arm-trusted-firmware.git
+## Version
+Current implementation using arm-trusted-firmware (master) with additional changes required to add RPI5 support
+Current source code can be got from the following repo:
+> git@github.com:lorc/arm-trusted-firmware.git
+
+Branch wip_rpi5. Please note that the provided changes are not for production and should be refactored.
+
+## Build steps
+Cloning repo:
+```
+git clone git@github.com:lorc/arm-trusted-firmware.git
+cd arm-trusted-firmware
+git checkout wip_rpi5
+```
+ATF builds with optee-os so please see below steps for optee-os.
 
 # Build OPTEE-OS
 
@@ -96,4 +111,5 @@ make -j 8      TA_DEV_KIT_DIR=${exp_ta}   \
          CROSS_COMPILE_HOST=aarch64-linux-gnu-     \
          CROSS_COMPILE_TA=aarch64-linux-gnu-     V=1  ta
 ```
-The result will be
+The result will be the set of the binaries that can be copied to the RPI5 rootfs and start
+> xtest
