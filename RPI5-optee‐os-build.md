@@ -119,3 +119,6 @@ The result will be the set of the binaries that can be copied to the RPI5 rootfs
 Previously it was observed some issues with regression_1008 and regression_1009.
 Those issues were fixed by switching to the latest optee_test master branch.
 Commit that fixes the issues is the following:
+```
+https://github.com/OP-TEE/optee_test/commit/3feb4fbbb19d47420a00aff4b49a43b91b00eccb
+```
