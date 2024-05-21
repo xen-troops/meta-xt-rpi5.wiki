@@ -113,3 +113,9 @@ make -j 8      TA_DEV_KIT_DIR=${exp_ta}   \
 ```
 The result will be the set of the binaries that can be copied to the RPI5 rootfs and start
 > xtest
+
+# Potential problems
+
+Previously it was observed some issues with regression_1008 and regression_1009.
+Those issues were fixed by switching to the latest optee_test master branch.
+Commit that fixes the issues is the following:
