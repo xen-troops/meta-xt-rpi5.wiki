@@ -615,7 +615,7 @@ fdt set /soc/serial@7d001000 reg <0x7d001000 0x1000 >
 
 ## Wrong regs in RPI 5 DT for nvmem_* nodes
 
-This issue introduced by commit ec2216edd465 ("nvmem: raspberrypi: Enable nvmem otp driver through DT") in RPI 5 Kernel. That "smart" RPI 5 developer added **nvmem_*** DT nodes under DT `/soc` path, which use absolutely wrong `regs` format, so XEN fails with "Unable to retrieve address 0 for /soc/nvmem_otp".
+This issue introduced by commit ec2216edd465 ("nvmem: raspberrypi: Enable nvmem otp driver through DT") in RPI 5 Kernel. **nvmem_*** DT nodes are added under DT `/soc` path, which use wrong `regs` format, so XEN fails with "Unable to retrieve address 0 for /soc/nvmem_otp".
 
 **Workaround** is to delete buggy **nvmem_*** DT nodes. Applied in `ib_boot_extra.source` as:
 ```
@@ -627,6 +627,8 @@ fdt rm /soc/nvmem_mac
 
 The correct approach for **nvmem_*** is to NOT add them in DT, first of all, as those are FW based software "devices", so shell be added through MFD path. Even if they are added in DT - they shell be placed under `firmware` node with of_platform_populate() call.
 This is actually valid for ALL FW based software "devices".
+
+Ref: https://github.com/raspberrypi/linux/issues/6196
 
 ## PCI2 MSI is not XEN compatible
 
