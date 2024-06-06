@@ -61,7 +61,7 @@ After building successfully the result image can be tested using the following c
 From Dom0 execute commands:
 
 ```
-xu create rpi_5_domu2
+xu create linux_pv_domu
 xu console 2
 ```
 where 2 is domain_id and it could be different if there are another Domus running.
@@ -74,12 +74,10 @@ this is the device which is created by XEN which indicates that pvblk works.
 To test pvnet please use the following commands from domu console:
 
 ```
-ip addr add dev eth0 192.168.0.2/24
-ip link set eth0 up
+ip addr add dev <eth device> 192.168.0.2/24
+ip link set <eth device> up
 ping -c 3 192.168.0.1
 ```
-
-[!NOTE]: -c 3 parameter for ping is needed because Ctrl+C is not working.
 
 The same test can be run from DomD console.
 Please switch to DomD console and execute command from shell:
