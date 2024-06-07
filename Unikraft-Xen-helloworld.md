@@ -1,10 +1,10 @@
-# Unikraft helloworld
+# Unikraft helloworld sources
 
 **repo:** https://github.com/unikraft/app-helloworld
 
 **commit:** 1add85d531
 
-# u-boot build
+# Unikraft helloworld build
 
 Follow general instructions in [A "Hello, world!" Application on Unikraft](https://github.com/unikraft/app-helloworld)
 
