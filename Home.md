@@ -1,7 +1,11 @@
 # Overview
 
 The Xen-Troops RPI 5 Xen demonstration project is intended to demonstrate how RPI 5 can be used
-to run with Xen which includes the following images:
+to run with Xen.
+
+[[/images/rpi5_overview.png|rpi5 overview]] 
+
+It includes the following images:
 
 * Zephyr operated control domain which is a thin Zephyr Dom0 `zephyr-dom0-xt` application
   with shell and SD-card storage support (SDHC). It also supports dom0less functionality.
