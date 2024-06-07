@@ -80,7 +80,7 @@ Please refer to the following link to gen build and test instructions:
 
 | Date | Version | Direct Link |
 |---|---|---|
-| 07 June 2024 | 0.1.0 | curl -O https://github.com/xen-troops/meta-xt-prod-devel-rpi5/blob/0ef8440d4364d63d0992b632c2558ef53ba8f784/README.md |
+| 07 June 2024 | 0.1.0 | https://github.com/xen-troops/meta-xt-prod-devel-rpi5/blob/e3a6ad18f67440224a9dc4da2ea4cb12198bcf0f/README.md |
 
 ## Changelog
 
