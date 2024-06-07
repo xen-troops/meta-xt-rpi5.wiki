@@ -40,4 +40,4 @@ run build with `CROSS_COMPILE' option:
 make CROSS_COMPILE=/home/grygorii/zephyr-sdk-0.16.3/aarch64-zephyr-elf/bin/aarch64-zephyr-elf-
 ```
 
-The Unikraft binary can be found at `workdir/build/helloworld_xen-arm64'
+The Unikraft binary can be found at `workdir/build/helloworld_xen-arm64`
