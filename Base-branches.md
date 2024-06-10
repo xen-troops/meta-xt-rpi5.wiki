@@ -7,6 +7,6 @@ and [meta-xt-prod-devel-rcar](https://github.com/xen-troops/meta-xt-prod-devel-r
 yocto/meta-xt-common/meta-xt-domx/recipes-extended/xen/
 ```
 
-u-boot environment to gen3 https://github.com/xen-troops/meta-xt-prod-devel-rcar/blob/master/doc/u-boot-env.md
+u-boot environment to gen3 [u-boot-env](https://github.com/xen-troops/meta-xt-prod-devel-rcar/blob/master/doc/u-boot-env.md)
 
 xen - xen-4.19-xt0.1
