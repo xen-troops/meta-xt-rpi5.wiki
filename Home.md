@@ -5,18 +5,18 @@ to run with Xen.
 
 [[/images/rpi5_overview.png|rpi5 overview]] 
 
-It includes the following images:
+It includes the following components:
 
 * Zephyr operated control domain which is a thin Zephyr Dom0 `zephyr-dom0-xt` application
   with shell and SD-card storage support (SDHC). It also supports dom0less functionality.
-  This domain is resposible for Xen domains control.
+  This domain is responsible for Xen domains control.
   It includes xen-tools library which gives an ability to control other domains.
 * Linux operated driver domain. This domain managing hardware and provides access to
   some of this hardware to other domains using PV backends. It has access to USB and rootfs
-  is placed on USB storage.
-* A set of domains to be started from the control domain.
+  is placed on USB storage. It's started in Xen dom0less mode.
+* A set of guest domains kernel images to be started from the control domain.
 
-Once Zephyr control domain booted it can start other guest domains.
+Once Zephyr control domain `zephyr-dom0-xt` booted it can start other guest domains.
 
 The Zephyr Dom0 `zephyr-dom0-xt` provides following guest domain configurations:
 
@@ -33,14 +33,14 @@ Boot process:
 * RPI5 bootloder started **u-boot**
 * **u-boot** executes boot script:
   * loads **Zephyr Dom0** binary
-  * loads **RPI 5 Linux DomU** binary for DomU0
-  * loads **Xen Passthrough device tree** binary for DomU0
-  * loads **Linux System device tree device tree** binary
+  * loads **RPI 5 Linux operated driver domain** binary (DomU0)
+  * loads **Xen Passthrough device tree** binary (DomU0)
+  * **Linux System device tree device tree** binary is provided by RPI5 bootloder and reused
   * applies changes to **Linux System device tree device tree** for Xen `dom0less` boot mode
   * loads **Xen** binary and starts **Xen**
-* **Xen** is booted and starts **Zephyr Dom0 zephyr-dom0-xt** and RPI 5 Linux DomU0
+* **Xen** is booted and starts **Zephyr Dom0 zephyr-dom0-xt** and RPI 5 Linux operated driver domain DomU0
 
-Build for the driver domain device is based on RPI5 bsp yocto build:
+Build for the  Linux operated driver domain is based on RPI5 BSP yocto build:
 [meta-raspberrypi](https://git.yoctoproject.org/meta-raspberrypi)
 
 ## Status
