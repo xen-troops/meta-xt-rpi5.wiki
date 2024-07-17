@@ -165,3 +165,19 @@ https://forums.raspberrypi.com/viewtopic.php?t=330177
 
 https://stackoverflow.com/questions/69899667/raspberry-pi-4b-u-boot-bootloader-device-tree-addresses-dtb
 
+# Troubleshoot
+
+In case of the following error
+```
+starting USB...                                                                                                                                                                                                    
+No working controllers found                                                                                                                                                                                       
+Hit any key to stop autoboot:  0                                                                                                                                                                                   
+1346 bytes read in 1 ms (1.3 MiB/s)                                                                                                                                                                                
+28033536 bytes read in 1167 ms (22.9 MiB/s)                                                                                                                                                                        
+Moving Image from 0x80000 to 0x200000, end=1e10000                                                                                                                                                                 
+ERROR: Did not find a cmdline Flattened Device Tree                                                                                                                                                                
+Could not find a valid device tree                                                                                                                                                                                 
+U-Boot>   
+```
+
+Please remove **uboot.scr** from the boot device.
