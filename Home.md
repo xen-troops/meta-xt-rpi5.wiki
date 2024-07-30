@@ -94,7 +94,7 @@ Please refer to the following link to gen build and test instructions:
 | | |  - xen |                               
 | | |  - fatfs for zephyr-dom0-xt |                               
 | 29 July 2024 | 0.1.2 | fix incompatibility with new rpi5 fw |                               
-| 30 July 2024 | - add nvme storage for DomD rootfs support |                               
+| 30 July 2024 | 0.2.0 | - add nvme storage for DomD rootfs support |                               
 | | | - OP-TEE integration enhancements  |                               
 | | | - u-boot: fix initialization when several PCIe |                               
 | | |   devices enabled |                               
