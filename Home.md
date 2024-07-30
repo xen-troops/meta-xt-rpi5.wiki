@@ -90,3 +90,13 @@ Please refer to the following link to gen build and test instructions:
 | Date | Version | Changes |
 |---|---|---|
 | 07 June 2024 | 0.1.0 | Initial release |
+| 20 June 2024 | 0.1.1 | Stabilizing versions for the following components:|                               
+| | |  - xen |                               
+| | |  - fatfs for zephyr-dom0-xt |                               
+| 29 July 2024 | 0.1.2 | fix incompatibility with new rpi5 fw |                               
+| 30 July 2024 | - add nvme storage for DomD rootfs support |                               
+| | | - OP-TEE integration enhancements  |                               
+| | | - u-boot: fix initialization when several PCIe |                               
+| | |   devices enabled |                               
+| | | - add vchan utilities to the DomD |                               
+| | | - XSM security labeld configuration |             
