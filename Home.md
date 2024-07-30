@@ -82,6 +82,8 @@ Please refer to the following link to gen build and test instructions:
 |---|---|---|
 | 07 June 2024 | 0.1.0 | curl -O https://raw.githubusercontent.com/xen-troops/meta-xt-prod-devel-rpi5/rpi5-v0.1.0/rpi5.yaml |
 | 20 June 2024 | 0.1.1 | curl -O https://raw.githubusercontent.com/xen-troops/meta-xt-prod-devel-rpi5/v0.1.1/rpi5.yaml |
+| 29 July 2024 | 0.1.2 | curl -O https://raw.githubusercontent.com/xen-troops/meta-xt-prod-devel-rpi5/v0.1.2/rpi5.yaml |
+| 30 July 2024 | 0.2.0 | curl -O https://raw.githubusercontent.com/xen-troops/meta-xt-prod-devel-rpi5/v0.2.0/rpi5.yaml |
 
 ## Changelog
 
