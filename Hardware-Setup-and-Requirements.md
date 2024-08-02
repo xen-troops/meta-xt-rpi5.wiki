@@ -25,4 +25,7 @@ Connection to the RPI5 serial port is performed using software **minicom** or si
 `sudo minicom -D /dev/ttyACM0`
 
 # Connection Schema
+
+The following schema shows the minimal required configuration needed to run the product on the Raspberry PI 5.
+Please note that current schema shows Raspberry PI 5 without M2 Hat installed. This was done to show an
 [[/images/schema.png|rpi5 overview]] 
