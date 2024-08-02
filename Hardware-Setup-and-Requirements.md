@@ -26,4 +26,4 @@ Connection to the RPI5 serial port is performed using software **minicom** or si
 
 # Connection Schema
 
-The following diagram shows the connection schema to 
+The following diagram shows the connection schema of the RPI5 setup:
