@@ -1,9 +1,5 @@
 This page describe the Hardware Setup and requirements needed to build and start the product. The provided requirements is the minimal configuration 
 
-# Hardware Setup Overview
-
-
-
 # Hardware Requirements
  * [Raspberry Pi 5 single-board computer](https://www.raspberrypi.com/products/raspberry-pi-5/)
  * [m2-hat-plus](https://www.raspberrypi.com/products/m2-hat-plus/)
