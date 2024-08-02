@@ -4,7 +4,7 @@ This page describe the Hardware Setup and requirements needed to build and start
  * [Raspberry Pi 5 single-board computer](https://www.raspberrypi.com/products/raspberry-pi-5/)
  * [m2-hat-plus](https://www.raspberrypi.com/products/m2-hat-plus/)
  * microSD card 32 GB or higher
- * NVME disk 64GB or higher
+ * M2 NVME disk 64GB or higher
  * An internet-connected computer with 40GB free space for building
  * A way to connect the microSD card to the computer (microSD slot or microSD reader
  * [Raspberry-PI UART adapter](https://www.amazon.com/Debugger-Raspberry-Connector-Debugging-Transmission/dp/B0CZP8DZK8/ref=sr_1_3?crid=UH4DPN59GGLR&dib=eyJ2IjoiMSJ9.ZgolEnbVZSjG6prEAXR_SNWiduoCG9ysYhhPNF0Jm9M7ENLA1JZOu4ansIqS4UtIsk5Un3_RstqarwGmQAwVbSI2BPft2hapa1D7NItaUBsR0NKaZwPetSI_JteY4_h8aLdFy9u1he8BXe-oLmqoSEBREDCzckfwDm_saa58gWt8ardkgyM8tT2UrG02pvdnRTY7APm2-S5brls3Mn0HwEVT6yjZBoUKAGfg-JJkqAk.oY9kmmPiD7Ilent35YUhCOGGI2rlPZqpEoiZ6ZFJPok&dib_tag=se&keywords=raspberry+pi+5+uart&qid=1722605639&sprefix=raspberry+pi+5+uart%2Caps%2C296&sr=8-3) to connect to the RPI5
@@ -24,5 +24,5 @@ Connection to the RPI5 serial port is performed using software **minicom** or si
 # Connection Schema
 
 The following schema shows the minimal required configuration needed to run the product on the Raspberry PI 5.
-Please note that current schema shows Raspberry PI 5 without M2 Hat installed. This was done to show an
+Please note that current schema shows Raspberry PI 5 without M2 Hat installed. This was done because M2 hat blocks the connectors.
 [[/images/schema.png|rpi5 overview]] 
