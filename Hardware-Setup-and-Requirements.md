@@ -11,7 +11,8 @@ This page describe the Hardware Setup and requirements needed to build and start
  * [Raspberry-PI Power Supply](https://www.amazon.com/XYGStudy-Official-USB-C-Supply-Raspberry/dp/B0CQV29QSX/ref=sr_1_4?crid=DDZ1C9H0R6CJ&dib=eyJ2IjoiMSJ9.seqj8TXDq-kzf9BOHIZw0t42g3BbfBZSoqKNwTX04QlHSwZAQgVd9nqaKQo3NJQX_Cky01IYS_r5St0kjdH3DfzuDrdLCg67IbND_A8ypj6F9fZLYHR0Ov68xA6UiBYCRnP9GPjxzrwQ9JnYIzK6z4r6bMKFtXBpvgS6CpQ4UBEZWnz_jzae9f2nIbL6sPENS7fJezNfPRBTX-rnUrLQSiHfBdHPXPSCKJDOq5oW33w.XIDP_iqtWaUeLQLiqvmnrrlbKY7vJYJzUJlilQG39PI&dib_tag=se&keywords=raspberry+pi+5+power+supply&qid=1722608075&sprefix=raspberry+pi+5+power%2Caps%2C276&sr=8-4)
  * USB stick with 8GB or higher
  * **Optional** usb to ethernet adapter to load 
-
+ * **Optional** [RTC-battery](https://www.raspberrypi.com/products/rtc-battery/)
+ * **Optional** [Active Cooler](https://www.raspberrypi.com/products/active-cooler/)
 # System
 Build is performed on the computer with **Ubuntu 20.04.6 LTS** installed.
 To perform yocto build successfully please refer to the
@@ -23,6 +24,4 @@ Connection to the RPI5 serial port is performed using software **minicom** or si
 
 # Connection Schema
 
-The following schema shows the minimal required configuration needed to run the product on the Raspberry PI 5.
-Please note that current schema shows Raspberry PI 5 without M2 Hat installed. This was done because M2 hat blocks the connectors.
-[[/images/schema.png|rpi5 overview]] 
+The following diagram shows the connection schema to 
