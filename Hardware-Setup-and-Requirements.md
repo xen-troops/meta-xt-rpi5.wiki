@@ -13,7 +13,9 @@ This page describe the Hardware Setup and requirements needed to build and start
  * **Optional** usb to ethernet adapter to load 
  * **Optional** [RTC-battery](https://www.raspberrypi.com/products/rtc-battery/)
  * **Optional** [Active Cooler](https://www.raspberrypi.com/products/active-cooler/)
+
 # System
+
 Build is performed on the computer with **Ubuntu 20.04.6 LTS** installed.
 To perform yocto build successfully please refer to the
 [Yocto System requiremens](https://docs.yoctoproject.org/ref-manual/system-requirements.html) page.
