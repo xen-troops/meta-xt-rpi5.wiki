@@ -25,4 +25,4 @@ Connection to the RPI5 serial port is performed using software **minicom** or si
 `sudo minicom -D /dev/ttyACM0`
 
 # Connection Schema
-
+[[/images/schema.png|rpi5 overview]] 
