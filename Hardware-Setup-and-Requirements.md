@@ -12,6 +12,8 @@ This page describe the Hardware Setup and requirements needed to build and start
  * An internet-connected computer with 40GB free space for building
  * A way to connect the microSD card to the computer (microSD slot or microSD reader
  * [Raspberry-PI UART adapter](https://www.amazon.com/Debugger-Raspberry-Connector-Debugging-Transmission/dp/B0CZP8DZK8/ref=sr_1_3?crid=UH4DPN59GGLR&dib=eyJ2IjoiMSJ9.ZgolEnbVZSjG6prEAXR_SNWiduoCG9ysYhhPNF0Jm9M7ENLA1JZOu4ansIqS4UtIsk5Un3_RstqarwGmQAwVbSI2BPft2hapa1D7NItaUBsR0NKaZwPetSI_JteY4_h8aLdFy9u1he8BXe-oLmqoSEBREDCzckfwDm_saa58gWt8ardkgyM8tT2UrG02pvdnRTY7APm2-S5brls3Mn0HwEVT6yjZBoUKAGfg-JJkqAk.oY9kmmPiD7Ilent35YUhCOGGI2rlPZqpEoiZ6ZFJPok&dib_tag=se&keywords=raspberry+pi+5+uart&qid=1722605639&sprefix=raspberry+pi+5+uart%2Caps%2C296&sr=8-3) to connect to the RPI5
+ * [Raspberry-PI Power Supply](https://www.amazon.com/XYGStudy-Official-USB-C-Supply-Raspberry/dp/B0CQV29QSX/ref=sr_1_4?crid=DDZ1C9H0R6CJ&dib=eyJ2IjoiMSJ9.seqj8TXDq-kzf9BOHIZw0t42g3BbfBZSoqKNwTX04QlHSwZAQgVd9nqaKQo3NJQX_Cky01IYS_r5St0kjdH3DfzuDrdLCg67IbND_A8ypj6F9fZLYHR0Ov68xA6UiBYCRnP9GPjxzrwQ9JnYIzK6z4r6bMKFtXBpvgS6CpQ4UBEZWnz_jzae9f2nIbL6sPENS7fJezNfPRBTX-rnUrLQSiHfBdHPXPSCKJDOq5oW33w.XIDP_iqtWaUeLQLiqvmnrrlbKY7vJYJzUJlilQG39PI&dib_tag=se&keywords=raspberry+pi+5+power+supply&qid=1722608075&sprefix=raspberry+pi+5+power%2Caps%2C276&sr=8-4)
+ * USB stick with 8GB or higher
  * **Optional** usb to ethernet adapter to load 
 
 # System
