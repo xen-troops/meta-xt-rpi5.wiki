@@ -22,6 +22,7 @@ To perform yocto build successfully please refer to the
 [Yocto System requiremens](https://docs.yoctoproject.org/ref-manual/system-requirements.html) page.
 
 Connection to the RPI5 serial port is performed using software **minicom** or similar: 
+
 `sudo minicom -D /dev/ttyACM0`
 
 # Connection Schema
