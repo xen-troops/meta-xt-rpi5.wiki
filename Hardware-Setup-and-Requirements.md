@@ -30,7 +30,7 @@ The following diagram shows the connection schema of the RPI5 setup:
 [[/images/rpi5_setup.jpg|rpi5 setup]]
 
 SDcard should be connected to RPI5 SD slot as shown on the following:
-
+[[/images/rpi5_back.jpg|rpi5 back]]
 
 USB-to-UART connection is shown on the following picture:
 [[/images/rpi5_uart.jpg|rpi5 uart]]
