@@ -154,6 +154,91 @@ Xen Dom0 boot log:
 (XEN) d0v3: vGICD: unhandled word write 0x000000ffffffff to ICACTIVER0
 ```
 
+# u-boot boot Native Linux with NFS
+
+Booting from NFS is very helpful to flash MMC, SSD or USB flash from the remote setup.
+
+## Prerequisites:
+- Raspberry PI 5 with USB stick of SSD installed;
+- Raspberry USB-UART connected to the Linux PC;
+- Raspberry PI Ethernet connnection to Linux PC;
+- tftp and nfs installed on the Linux PC;
+- prod-devel-rpi5 image built according to the following instructions:
+https://github.com/xen-troops/meta-xt-prod-devel-rpi5/blob/main/README.md
+
+## Installation steps:
+- `rpi5-image-xt-domd-raspberrypi5.rootfs.ext4` unpack to `<nfs>/rpi5` folder
+- copy the following files to tftp directory:
+```
+bcm2712-rpi-5-b.dtb
+kernel_2712.img
+```
+- create u-boot-env in tftp dir:
+```
+krn=kernel_2712.img
+
+mmc_kern=fatload mmc 0 ${kernel_addr_r} ${krn}
+tftp_kern=tftp ${kernel_addr_r} amoi/rpi5_native/${krn}
+
+c2=fdt addr ${fdt_addr} 0x40000; fdt resize
+
+c0=tftp 0x2200000 rpi5/bcm2712-rpi-5-scmi.dtbo; fdt resize 8192;  fdt apply 0x2200000
+
+c3=fdt set /chosen \#address-cells <1>; fdt set /chosen \#size-cells <1>
+
+c4=fdt mknod /chosen module@0
+c5=fdt set /chosen/module@0 compatible "xen,linux-zimage" "xen,multiboot-module"
+c6=fdt resize; fdt set /chosen/module@0 reg <${kernel_addr_r} 0x${filesize} >
+c7=fdt set /chosen/module@0 bootargs "reboot=w coherent_pool=1M 8250.nr_uarts=1 pci=pcie_bus_safe snd_bcm2835.enable_compat_alsa=0 snd_bcm2835.enable_hdmi=1  smsc95xx.macaddr=2C:CF:67:32:84:23 vc_mem.mem_base=0x3fc00000 vc_mem.mem_size=0x40000000  console=ttyAMA10,115200 console=tty1 root=PARTUUID=1c507a66-02 rootfstype=ext4 fsck.repair=yes rootwait quiet splash plymouth.ignore-serial-console"
+
+fdt_print=fdt print /chosen
+bootargs=reboot=w coherent_pool=1M 8250.nr_uarts=1 pci=pcie_bus_safe snd_bcm2835.enable_compat_alsa=0 snd_bcm2835.enable_hdmi=1 bcm2708_fb.fbwidth=640 bcm2708_fb.fbheight=480 bcm2708_fb.fbdepth=16 bcm2708_fb.fbswap=1 smsc95xx.macaddr=2C:CF:67:32:83:D5 vc_mem.mem_base=0x3fc00000 vc_mem.mem_size=0x40000000  dwc_otg.lpm_enable=0 console=ttyAMA10,115200  net.ifnames=0 rw root=/dev/nfs nfsroot=/srv/nfs/amoi/rpi5,nfsvers=3 ip=192.168.1.1:192.168.1.100::255.255.255.0
+
+
+#bootcmd=run c1; booti ${kernel_addr_r} - ${fdt_addr}
+
+amoi_native=tftp ${loadaddr} amoi/rpi5_native/u-boot-env; env import -t ${loadaddr} ${filesize}
+
+
+fdt_l=fatload mmc 0 ${fdt_addr_r} bcm2712-rpi-5-b-k.dtb
+
+kernel_comp_addr_r=0x0A000000
+kernel_comp_size=0x12000000
+
+bootcmd_mmc= run mmc_kern; booti ${kernel_addr_r} - ${fdt_addr}
+bootcmd_tftp= run tftp_kern; booti ${kernel_addr_r} - ${fdt_addr}
+
+bootcmd= run bootcmd_tftp
+
+```
+nfsroot should be set to actual nfs dir.
+
+## Boot to NFS
+- Boot rpi5 to u-boot console and run commands:
+- setenv ipaddr 192.168.0.1
+- setenv serverip 192.168.1.100
+- tftp ${loadaddr} amoi/rpi5_native/u-boot-env; env import -t ${loadaddr} ${filesize}
+- boot
+
+As the result system should be booted to rootfs.
+
+## Flash images to mmc and nvme:
+- copy full.img and `rpi5-image-xt-domd-raspberrypi5.rootfs.ext4` to nfs/rpi5
+- execute commands:
+- dd if=/full.img of=/dev/mmcblk0 bs=10M status=progress
+- dd if=/rpi5-image-xt-domd-raspberrypi5.rootfs.ext4 of=/dev/nvme0n1p1 bs=10M status=progress
+
+# u-boot boot rpi5 image from tftp
+
+`boot.scr` script which loads binaries could be loaded from tftp.
+To implement this - boot.cmd from yocto build should be copied to tftp folder.
+
+`boot.cmd` can be converted to `boot.scr` with the following script:
+`mkimage -C none -A arm -T script -d ./boot.cmd ./boot.scr`
+
+Load boot.src from tftp can be done with the command:
+`tftp ${loadaddr} amoi/rpi5_scmi/boot.scr; source ${loadaddr}`
+
 # u-boot links
 
 [PATCH v5 0/7] rpi5: initial support
