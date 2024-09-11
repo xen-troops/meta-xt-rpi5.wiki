@@ -4,7 +4,7 @@
 
 **commit:** 1add85d531
 
-** Known working unikraft commit ** `RELEASE-0.17.0` (in workdir/unikraft)
+**Known working unikraft commit:** `RELEASE-0.17.0` (in workdir/unikraft)
 
 # Unikraft helloworld build
 
