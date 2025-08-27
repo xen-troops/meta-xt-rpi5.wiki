@@ -34,3 +34,70 @@ SDcard should be connected to RPI5 SD slot as shown on the following:
 
 USB-to-UART connection is shown on the following picture:
 [[/images/rpi5_uart.jpg|rpi5 uart]]
+
+# GPIO in DomD
+
+
+> RP1 has 28 multi-functional General-Purpose Input/Output pins 
+> available to implement the standard Raspberry Pi 40-pin GPIO connector.
+
+source: [rp1 documentation](https://datasheets.raspberrypi.com/rp1/rp1-peripherals.pdf)
+
+Therefore, the 40-pin GPIO header is entirely managed by the RP1 chip.
+
+In the device tree for DomD, both `rp1` and `gpiod0000` are described
+in `bcm2712-raspberrypi5-domd.dts`:
+```
+			rp1: rp1@c040000000 {
+				compatible = "simple-bus";
+				#address-cells = <0x2>;
+				#size-cells = <0x2>;
+				#interrupt-cells = <0x2>;
+				interrupt-controller;
+				interrupt-parent = <&rp1>;
+				dma-ranges = <0x10 0x0 0x43000000 0x10 0x0 0x10
+					      0x0 0xc0 0x40000000 0x2000000 0x0
+					      0x0 0x0 0x400000 0x0 0x0 0x2000000
+					      0x10 0x0 0x10 0x0>;
+				ranges = <0xc0 0x40000000 0x2000000 0x0 0x0 0x0 0x400000>;
+
+				gpiod0000: gpio@c0400d0000 {
+					compatible = "raspberrypi,rp1-gpio";
+					#gpio-cells = <0x2>;
+					gpio-controller;
+					reg = <0xc0 0x400d0000 0x0 0xc000
+					       0xc0 0x400e0000 0x0 0xc000
+					       0xc0 0x400f0000 0x0 0xc000>;
+					gpio-line-names = "ID_SDA", "ID_SCL", "GPIO2", "GPIO3",
+							  "GPIO4", "GPIO5", "GPIO6", "GPIO7",
+							  "GPIO8", "GPIO9", "GPIO10", "GPIO11",
+							  "GPIO12", "GPIO13", "GPIO14", "GPIO15",
+							  "GPIO16", "GPIO17", "GPIO18", "GPIO19",
+							  "GPIO20", "GPIO21", "GPIO22", "GPIO23",
+							  "GPIO24", "GPIO25", "GPIO26", "GPIO27",
+							  "PCIE_RP1_WAKE", "FAN_TACH", "HOST_SDA",
+							  "HOST_SCL", "ETH_RST_N", "-",
+							  "CD0_IO0_MICCLK", "CD0_IO0_MICDAT0",
+							  "RP1_PCIE_CLKREQ_N", "-", "CD0_SDA",
+							  "CD0_SCL", "CD1_SDA", "CD1_SCL",
+							  "USB_VBUS_EN", "USB_OC_N", "RP1_STAT_LED",
+							  "FAN_PWM", "CD1_IO0_MICCLK", "2712_WAKE",
+							  "CD1_IO1_MICDAT1", "EN_MAX_USB_CUR",
+							  "-", "-", "-", "-";
+					xen,path = "/axi/pcie@120000/rp1/gpio@d0000";
+					xen,force-assign-without-iommu;
+					xen,reg = <0xc0 0x400d0000 0x0 0xc000 0xc0 0x400d0000
+						   0xc0 0x400e0000 0x0 0xc000 0xc0 0x400e0000
+						   0xc0 0x400f0000 0x0 0xc000 0xc0 0x400f0000>;
+					status = "okay";
+					interrupts = <0x00 0x04 0x01 0x04 0x02 0x04>;
+					#interrupt-cells = <0x02>;
+					gpio-ranges = <&gpiod0000 0x00 0x00 0x36>;
+					interrupt-controller;
+				};
+...
+            }
+```
+
+As follows, all GPIO pins from the standard Raspberry Pi 40-pin GPIO
+connector are available in DomD.
