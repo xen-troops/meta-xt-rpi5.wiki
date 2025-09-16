@@ -215,11 +215,12 @@ nfsroot should be set to actual nfs dir.
 
 ## Boot to NFS
 - Boot rpi5 to u-boot console and run commands:
-- setenv ipaddr 192.168.0.1
-- setenv serverip 192.168.1.100
-- tftp ${loadaddr} amoi/rpi5_native/u-boot-env; env import -t ${loadaddr} ${filesize}
-- boot
-
+```
+setenv ipaddr 192.168.0.1
+setenv serverip 192.168.1.100
+tftp ${loadaddr} amoi/rpi5_native/u-boot-env; env import -t ${loadaddr} ${filesize}
+boot
+```
 As the result system should be booted to rootfs.
 
 ## Flash images to mmc and nvme:
