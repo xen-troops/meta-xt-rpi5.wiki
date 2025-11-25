@@ -129,3 +129,70 @@ kernel.apparmor_restrict_unprivileged_userns=0
 After that reboot.
 
 For more information you can visit [the link attached to the error](https://discourse.ubuntu.com/t/ubuntu-24-04-lts-noble-numbat-release-notes/39890#unprivileged-user-namespace-restrictions).
+
+## Add interfaces to the bridge from DomD
+
+In the previous versions, there was an issue with the DomD bridge in the 
+`Test PVnet connection` README section, which was making ping 
+unsuccessful. This issue is not reproducible anymore, but just in case, the 
+solution is presented below.
+
+To switch to driver domain console (`DOM1`) by pressing "Ctrl + a".
+
+**NOTE**: If you use the console which have "Ctrl + a" as the command
+key (for example, minicom), you need to press 6 times instead of 3.
+
+```
+root@generic-armv8-xt-domu:~# (XEN) *** Serial input to DOM1 (type 'CTRL-a' three times to switch input)
+
+(XEN) root@raspberrypi5-domd:~#
+```
+
+To check the existing bridges and added interfaces run:
+
+```
+(XEN) root@raspberrypi5-domd:~# brctl show
+(XEN) bridge name       bridge id               STP enabled     interfaces
+(XEN) xenbr0            8000.4642d444db1c       no              eth0
+(XEN)                                                   vif4.0
+```
+
+If you don’t see the bridge with two interfaces, one for ethernet and
+another virtual, like in the example above, than add it using the
+command:
+
+```
+brctl addif <bridge_name> <interface_name>
+```
+
+To find out the names of bridge and interfaces check the output of
+`ip a`:
+```
+(XEN) root@raspberrypi5-domd:~# ip a
+(XEN) 1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue qlen 1000
+(XEN)     link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
+(XEN)     inet 127.0.0.1/8 scope host lo
+(XEN)        valid_lft forever preferred_lft forever
+(XEN)     inet6 ::1/128 scope host noprefixroute
+(XEN)        valid_lft forever preferred_lft forever
+(XEN) 2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel master xenbr0 qlen 1000
+(XEN)     link/ether 2c:cf:67:32:82:7f brd ff:ff:ff:ff:ff:ff
+(XEN)     inet6 fe80::2ecf:67ff:fe32:827f/64 scope link
+(XEN)        valid_lft forever preferred_lft forever
+(XEN) 3: xenbr0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue qlen 1000
+(XEN)     link/ether 46:42:d4:44:db:1c brd ff:ff:ff:ff:ff:ff
+(XEN)     inet 192.168.11.1/24 brd 192.168.11.255 scope global xenbr0
+(XEN)        valid_lft forever preferred_lft forever
+(XEN)     inet6 fe80::4442:d4ff:fe44:db1c/64 scope link
+(XEN)        valid_lft forever preferred_lft forever
+(XEN) 5: vif4.0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel master xenbr0 qlen 1000
+(XEN)     link/ether fe:ff:ff:ff:ff:ff brd ff:ff:ff:ff:ff:ff
+(XEN)     inet6 fe80::fcff:ffff:feff:ffff/64 scope link
+(XEN)        valid_lft forever preferred_lft forever
+```
+
+In example of PVnet connection testing:
+```
+(XEN) root@raspberrypi5-domd:~# brctl addif xenbr0 eth0
+(XEN) root@raspberrypi5-domd:~# brctl addif xenbr0 vif8.0
+```
